@@ -1,0 +1,54 @@
+---
+title: การแปลภาษา
+description: แปล label ทั้งหมดใน runtime โดยใช้ภาษาอังกฤษเป็น source และระบุเฉพาะข้อความที่ต้องการเปลี่ยน
+icon: languages
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzProjectBanner />
+
+ข้อความ UI จะผ่าน localization layer ส่วนข้อมูลอย่างตัวเลข key และ hex code จะไม่ถูกแก้ ภาษาอังกฤษเป็น source และแต่ละข้อความภาษาอังกฤษทำหน้าที่เป็น key ดังนั้น translation table ระบุเฉพาะข้อความที่ต้องการเปลี่ยนได้ ข้อความที่ไม่ได้ระบุจะคงเป็นภาษาอังกฤษ และ locale แบบภูมิภาค เช่น `pt-br` จะมีลำดับเหนือ `pt`
+
+หากไม่กำหนด `locale` window จะตามภาษา Roblox ของผู้เล่นโดยอัตโนมัติ
+
+## ตารางคำแปล
+
+ส่ง table ที่แยกด้วย locale id
+
+```lua
+KIDzUI:CreateWindow({
+    name = "Example",
+    translations = {
+        fr = { ["Auto Sprint"] = "Sprint auto", ["Signed in as"] = "Connecté en tant que" },
+        es = { ["Auto Sprint"] = "Sprint automático" },
+    },
+})
+```
+
+เปลี่ยนภาษาแบบสดได้โดยไม่ต้อง rebuild
+
+```lua
+window:SetLocale("fr")
+```
+
+เพิ่มชุดภาษาในระหว่างการทำงาน ได้
+
+```lua
+window:RegisterTranslations({ de = { ["Auto Sprint"] = "Auto-Sprint" } })
+```
+
+## Resolver แบบกำหนดเอง
+
+หากต้องการ resolve ข้อความด้วยระบบของคุณเอง ให้ส่ง `translator` ซึ่งเป็น function `(source, localeId)` ที่คืน string หรือคืน `nil` เพื่อให้ระบบไปค้นใน table ต่อ Translator ถูกตรวจเป็นลำดับแรกจึงมี priority สูงสุด
+
+```lua
+KIDzUI:CreateWindow({
+    name = "Example",
+    translator = function(source, localeId)
+        return myTranslationService(source, localeId)  -- or nil to fall back
+    end,
+})
+```
+
+เปลี่ยน resolver ใน runtime ด้วย `window:SetTranslator(fn)` แล้วเรียก locale ซ้ำเพื่อ refresh ข้อความบนหน้าจอ

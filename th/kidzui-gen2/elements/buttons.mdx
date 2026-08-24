@@ -1,0 +1,27 @@
+---
+title: ปุ่ม
+description: เรียก function เมื่อผู้เล่นคลิก
+icon: square-mouse-pointer
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+<KIDzProjectBanner />
+
+Button จะเรียก callback เมื่อถูกคลิก หน้าที่หลักมีเพียงเท่านี้
+
+<Frame><img src="/kidzui-images/kidzui-gen2/button.png" alt="Button ภายใน KIDzUI window" /></Frame>
+
+```lua
+tab:CreateButton({
+    name = "Reset character",
+    callback = function()
+        game.Players.LocalPlayer.Character:BreakJoints()
+    end,
+})
+```
+
+## คุณสมบัติ
+<ResponseField name="name" type="string">ป้ายชื่อ</ResponseField>
+<ResponseField name="description" type="string">ข้อความอธิบายใต้ label เป็น optional</ResponseField>
+<ResponseField name="icon" type="string | number">Icon ข้าง label เป็น optional</ResponseField>
+<ResponseField name="callback" type="function">Function ที่ทำงานเมื่อคลิก</ResponseField>

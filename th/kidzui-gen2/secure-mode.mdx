@@ -1,0 +1,66 @@
+---
+title: โหมดปลอดภัย
+description: เตรียม build โดยลด asset และ output ที่สามารถเชื่อมโยงกลับมายัง KIDzUI ได้
+icon: shield-check
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzProjectBanner />
+
+Anti-cheat บางระบบตรวจ fingerprint ของเมนูจาก Roblox asset id ที่ UI อ้างถึง หรือเช็กว่า id ที่รู้จักถูกโหลดอยู่หรือไม่ด้วย `ContentProvider:GetAssetFetchStatus` Secure mode ถูกออกแบบเพื่อลด asset ที่โหลดจาก id ที่สามารถเชื่อมโยงกลับมายัง KIDzUI ได้
+
+เปิดก่อนโหลด KIDzUI โดยตั้ง global ดังนี้
+
+```lua
+getgenv().KIDZUI_SECURE = true
+local KIDzUI = loadstring(game:HttpGet("https://github.com/KIDZ5/KIDzUIx2/releases/latest/download/bundled.luau"))()
+```
+
+## ทำไมไม่ต้องสลับ Asset ID ของโมเดล
+
+Gen2 สร้าง interface ทั้งหมดด้วยโค้ดแทนการโหลด Roblox model จึงไม่มี model asset id ที่ต้องสลับ และไม่มีค่าแบบ `KIDZUI_ASSET_ID` ให้ตั้ง สิ่งที่ยังอาจอ้าง asset id ได้คือรูป icon ซึ่ง secure mode จัดการสองแบบ
+
+- **Built-in icons** เช่น chrome และเครื่องหมายใน dropdown จะถูกดาวน์โหลดครั้งเดียวแล้วเสิร์ฟจากไฟล์ local ผ่าน `getcustomasset` เพื่อให้ UI ยังแสดงผลตามปกติ
+- **Icon ที่คุณส่งเป็น raw asset id** รวมถึง id ในรูปแบบที่ใช้กับ Lucide จะถูก block และแสดงว่าง เพราะการอ้าง id ตรง ๆ คือสิ่งที่สามารถใช้ตามรอยได้
+
+## ใช้ไอคอนของคุณเองต่อได้
+
+Cache icon เป็นไฟล์เอง แล้วส่งผลลัพธ์จาก `getcustomasset` แทนการส่ง id
+
+```lua
+tab:CreateButton({ name = "Alert", icon = getcustomasset("my-icons/alert.png") })
+```
+
+ผลคือใน secure mode asset ที่ KIDzUI ใช้จะมาจาก local `getcustomasset` ซึ่งมี content id ตามเครื่อง ไม่ใช่ Roblox asset id แบบคงที่ที่อีกระบบเดาและ probe ได้
+
+## รูปโปรไฟล์ยังใช้ได้
+
+แทนการใช้ `rbxthumb://` โดยตรง ระบบจะขอ headshot จาก Roblox thumbnail API ครั้งหนึ่งแล้ว cache ลงไฟล์ local เหมือน icon ใช้ `avatar = userId` สำหรับพฤติกรรมนี้ Raw `rbxthumb://` string ที่ส่งเข้ามาเองจะถูก block
+
+## ฟอนต์ใช้เส้นทางเดียวกัน
+
+ใน secure mode brand font จะไม่ถูกโหลดจาก remote asset id Window จะเปิดด้วย Roblox font สำรองก่อน จากนั้น font จริงจะถูกดาวน์โหลดและ cache ลงไฟล์ local เมื่อทุก face พร้อม ระบบจะสลับ font พร้อมกัน การรันครั้งแรกจึงอาจเห็น font สำรองช่วงสั้น ๆ ส่วนครั้งถัดไปจะอ่านจาก disk ได้เร็วกว่า
+
+หาก font face ใด cache ไม่สำเร็จ KIDzUI จะใช้ font สำรองต่อแทนการย้อนกลับไปโหลด remote asset จุดแลกเปลี่ยนคือหน้าตาอาจเรียบขึ้น แต่ไม่เพิ่ม asset id ที่ตามรอยได้
+
+ใช้ `fallbackFont` หาก font สำรอง default ไม่เข้ากับดีไซน์ของคุณ โดยรับ `Font` หรือ `Enum.Font`
+
+```lua
+KIDzUI:CreateWindow({
+    name = "My Menu",
+    fallbackFont = Enum.Font.Gotham,
+})
+```
+
+## ลดข้อความในคอนโซลด้วย
+
+Secure mode ไม่เรียก `warn` หรือ `print` เพราะ console output ก็เป็นอีกพื้นผิวที่บางระบบสามารถตรวจได้ Error จาก config และ callback ที่ปกติจะ log จะถูกกลืนไว้
+
+<Warning>
+  พัฒนาด้วย secure mode ปิดอยู่ก่อน แล้วเปิดตอนเตรียม release เพราะเมื่อ error ถูกซ่อน การไล่หาจุดผิดจะยากขึ้นมาก
+</Warning>
+
+<Note>
+  Secure mode ต้องการ executor ที่รองรับ file access เช่น `getcustomasset` และ `writefile` หาก built-in icon บางตัว cache ไม่สำเร็จ window จะแจ้งเตือนครั้งเดียวว่า icon บางส่วนอาจว่าง
+</Note>

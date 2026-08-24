@@ -1,0 +1,53 @@
+---
+title: ดูข้อมูลสคริปต์
+description: ดึงข้อมูล Script หนึ่งรายการ พร้อม Raw source หรือ Version history ตามเงื่อนไข
+---
+
+<Warning>`api.kidzui.example` เป็น placeholder ของ API contract จนกว่าจะมี backend จริง</Warning>
+
+สามารถ resolve Script เดียวด้วย **id, slug หรือ shortId** ผ่าน path เดียวกัน
+
+```bash
+curl "https://api.kidzui.example/v1/scripts/blox-fruits-hub"
+curl "https://api.kidzui.example/v1/scripts/lst_9f2c4a1b7d6e5f0a1234abcd"
+curl "https://api.kidzui.example/v1/scripts/Ab3xK9q"
+```
+
+## พารามิเตอร์เส้นทาง
+
+<ParamField path="ref" type="string" required>`id`, `slug` หรือ `shortId` ของ Script</ParamField>
+
+## พารามิเตอร์คำค้น
+
+<ParamField query="related" type="0 | 1" default="1">รวม Script ที่เกี่ยวข้องสูงสุด 6 รายการ ตั้ง `0` เพื่อไม่รวม</ParamField>
+<ParamField query="fields" type="string">กำหนด field ที่ต้องการใน Script object</ParamField>
+
+## การตอบกลับ
+
+<ResponseField name="result.script" type="Script">[Script object](/th/kidz-scripts-api/schema) แบบเต็ม รวม `body`</ResponseField>
+<ResponseField name="result.related" type="Script[]">Script ที่เกี่ยวข้อง ยกเว้นตั้ง `related=0` หรือใช้ sparse `fields`</ResponseField>
+
+คืน `404 not_found` เมื่อไม่พบ Script หรือ Script ไม่อยู่ในสถานะที่เปิดเผยได้
+
+## ซอร์สโค้ดดิบ
+
+```text
+GET https://api.kidzui.example/v1/scripts/{ref}/raw
+```
+
+ตามสเปก endpoint นี้คืน Lua source แบบ `text/plain` เฉพาะ Script แบบ free และไม่มี Key system
+
+| สถานการณ์ | Response |
+| --- | --- |
+| Free และไม่มี Key | `200` พร้อม Lua source |
+| Paid | `402 payment_required` |
+| มี Key system | `403 forbidden` |
+| ไม่พบหรือไม่ live | `404 not_found` |
+
+## ประวัติเวอร์ชัน
+
+```text
+GET https://api.kidzui.example/v1/scripts/{ref}/versions
+```
+
+คืน Changelog และ metadata ของ version ที่เผยแพร่ เรียงจากใหม่ไปเก่า โดยไม่รวม source

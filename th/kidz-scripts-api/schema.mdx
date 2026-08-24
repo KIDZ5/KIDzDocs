@@ -1,0 +1,101 @@
+---
+title: โครงสร้าง Script object
+description: Field ทั้งหมดของ Script object พร้อมชนิดข้อมูลและความหมาย
+---
+
+<Warning>
+  URL ที่ลงท้ายด้วย `kidzui.example` ในตัวอย่างเป็น placeholder ของ API contract จนกว่าจะมี backend จริง
+</Warning>
+
+Endpoint แบบ List และ Detail ใช้รูปแบบ Script object หลักร่วมกัน โดย Detail endpoint อาจเพิ่ม field บางตัวตามที่ระบุด้านล่าง ควร parse แบบยืดหยุ่นและยอมรับ field ใหม่ที่อาจเพิ่มภายหลัง
+
+```json
+{
+  "id": "lst_9f2c4a1b7d6e5f0a1234abcd",
+  "slug": "blox-fruits-hub",
+  "shortId": "Ab3xK9q",
+  "title": "Blox Fruits Hub",
+  "description": "Auto-farm, teleports, and a clean UI.",
+  "scriptType": "free",
+  "verified": true,
+  "key": false,
+  "keyLink": null,
+  "universal": false,
+  "patched": false,
+  "views": 18234,
+  "viewsTotal": 92841,
+  "likeCount": 1204,
+  "dislikeCount": 33,
+  "excellentCount": 210,
+  "saveCount": 880,
+  "commentCount": 47,
+  "score": 4.213,
+  "game": { "placeId": 2753915549, "name": "Blox Fruits", "image": "https://…" },
+  "image": "https://kidzui.example/api/listings/lst_…/thumbnail?v=1748400000",
+  "tags": ["auto-farm", "teleport"],
+  "ui": "KIDzUI",
+  "owner": { "username": "somedev", "verified": true, "pro": true, "avatar": "https://…" },
+  "loadstring": "https://scripts.kidzui.example/Ab3xK9q",
+  "rawUrl": "https://api.kidzui.example/v1/scripts/lst_…/raw",
+  "kidzui-marketplaceUrl": null,
+  "discordUrl": "https://discord.gg/…",
+  "createdAt": "2026-03-02T18:20:00Z",
+  "updatedAt": "2026-05-28T11:04:00Z"
+}
+```
+
+## ข้อมูลระบุตัวตน
+
+<ResponseField name="id" type="string">Listing id แบบคงที่ เช่น `lst_…` เหมาะสำหรับอ้างอิง Script ระยะยาว</ResponseField>
+<ResponseField name="slug" type="string">ส่วน URL ที่อ่านง่าย อาจเปลี่ยนได้หากเจ้าของเปลี่ยนชื่อ</ResponseField>
+<ResponseField name="shortId" type="string | null">รหัสสั้นที่ใช้สร้าง `loadstring` URL</ResponseField>
+
+## เนื้อหา
+
+<ResponseField name="title" type="string" />
+<ResponseField name="description" type="string">คำอธิบายสั้นที่ใช้บนการ์ด</ResponseField>
+<ResponseField name="body" type="string">คำอธิบายแบบ Markdown ฉบับเต็ม มีเฉพาะ Detail endpoint</ResponseField>
+<ResponseField name="tags" type="string[]" />
+<ResponseField name="ui" type="string | null">ชื่อ UI library เช่น `KIDzUI`</ResponseField>
+<ResponseField name="image" type="string | null">URL thumbnail อัตราส่วน 16:9 หรือ `null` หากใช้การ์ดที่สร้างอัตโนมัติ</ResponseField>
+
+## การจัดประเภทและความน่าเชื่อถือ
+
+<ResponseField name="scriptType" type="'free' | 'paid'" />
+<ResponseField name="verified" type="boolean">ผู้สร้างได้รับสถานะ verified ตามระบบของแพลตฟอร์ม</ResponseField>
+<ResponseField name="key" type="boolean">ระบุว่าสคริปต์มี Key system หรือไม่</ResponseField>
+<ResponseField name="keyLink" type="string | null">URL สำหรับรับ key เมื่อ `key` เป็น `true` โดยใช้ใน Detail response</ResponseField>
+<ResponseField name="universal" type="boolean">เป็น `true` เมื่อ Script ไม่ผูกกับเกมใดเกมหนึ่ง</ResponseField>
+<ResponseField name="patched" type="boolean">ถูกเจ้าของหรือทีมงานระบุว่าไม่ทำงานแล้ว</ResponseField>
+
+## สถิติ
+
+<ResponseField name="views" type="number">จำนวน view แบบ rolling 30 วัน ใช้เป็นส่วนหนึ่งของ ranking</ResponseField>
+<ResponseField name="viewsTotal" type="number">จำนวน view ทั้งหมด</ResponseField>
+<ResponseField name="likeCount" type="number" />
+<ResponseField name="dislikeCount" type="number" />
+<ResponseField name="excellentCount" type="number">จำนวน vote ระดับ excellent ซึ่งมีน้ำหนักเชิงบวกสูงกว่า like ปกติ</ResponseField>
+<ResponseField name="saveCount" type="number" />
+<ResponseField name="commentCount" type="number" />
+<ResponseField name="score" type="number">คะแนน ranking ที่คำนวณจาก vote, ความเร็วของ view และความสดใหม่ของข้อมูล</ResponseField>
+
+## เกมและผู้สร้าง
+
+<ResponseField name="game" type="object | null">`{ placeId, name, image }` หรือ `null` สำหรับ universal script</ResponseField>
+<ResponseField name="owner" type="object | null">`{ username, verified, pro, avatar }` โดยไม่เปิดเผย internal user id หรืออีเมล</ResponseField>
+
+## ลิงก์
+
+<ResponseField name="loadstring" type="string | null">Execution URL สำหรับใช้กับ `loadstring(game:HttpGet(...))()` เมื่อมี short code</ResponseField>
+<ResponseField name="rawUrl" type="string | null">URL สำหรับ raw source มีเฉพาะเมื่อ source สามารถให้บริการได้ตาม policy ของ backend</ResponseField>
+<ResponseField name="kidzui-marketplaceUrl" type="string | null">ลิงก์ซื้อสำหรับ Script แบบ paid</ResponseField>
+<ResponseField name="discordUrl" type="string | null">ลิงก์ Community หรือ Support ถ้ามี</ResponseField>
+
+## เวลาและวันที่
+
+<ResponseField name="createdAt" type="string">เวลาแบบ ISO 8601</ResponseField>
+<ResponseField name="updatedAt" type="string">เวลาแบบ ISO 8601 ใช้ร่วมกับ `updatedSince` สำหรับ sync</ResponseField>
+
+## ฟิลด์เฉพาะการค้นหา
+
+<ResponseField name="matched" type="string[]">ใน Search result ใช้ระบุ field ที่ตรงกับ query เช่น `["title","tags"]`</ResponseField>

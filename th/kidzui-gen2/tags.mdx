@@ -1,0 +1,35 @@
+---
+title: แท็ก
+description: Pill ขนาดเล็กที่แสดงข้าง title ของ window
+icon: tag
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzProjectBanner />
+
+Tag คือ pill ขนาดเล็กข้าง title ของ window เหมาะสำหรับสถานะหรือ label `window:CreateTag(props)` ต้องมีอย่างน้อย icon หรือข้อความ
+
+```lua
+local tag = window:CreateTag({
+    text = "us-en",
+    color = Color3.fromRGB(255, 175, 15),
+})
+
+tag:Set({ text = "live", color = Color3.fromRGB(80, 200, 120) })
+```
+
+## คุณสมบัติ
+
+<ResponseField name="text" type="string">ข้อความใน tag และใช้ `title` แทนได้</ResponseField>
+<ResponseField name="icon" type="string | number">Icon</ResponseField>
+<ResponseField name="color" type="Color3" default="orange">สีพื้นหลัง โดยสีข้อความจะปรับ contrast ให้อัตโนมัติ</ResponseField>
+<ResponseField name="order" type="number" default="0">ลำดับการจัดเรียงเมื่อมีหลาย tag</ResponseField>
+
+## ตัวอ้างอิง
+
+<ResponseField name="SetColor(c)" />
+<ResponseField name="SetText(t)" />
+<ResponseField name="SetIcon(i)" />
+<ResponseField name="Set(props)">อัปเดตหลาย property พร้อมกัน</ResponseField>
+<ResponseField name="Remove()" />

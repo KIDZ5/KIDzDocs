@@ -1,0 +1,77 @@
+---
+title: KIDzUI Gen2
+description: A full rebuild of the KIDzUI Interface Suite for Roblox. Faster, more stable, and built to last.
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/kidzui-project-banner.mdx'
+
+<KIDzProjectBanner />
+
+<img src="/kidzui-images/kidzui-gen2/window.png" alt="KIDzUI Gen2 interface preview" className="kidz-docs-inline-preview" />
+
+
+KIDzUI Gen2 is a ground-up rebuild of the KIDzUI Interface Suite. It builds its entire interface in code, so there is no model to load and nothing to trace. State can save to disk between sessions, the whole interface can be themed and translated at runtime, and every element is designed to feel the same on a phone as it does on a desktop.
+
+Create a window, add tabs, and fill them with elements. That is the whole model.
+
+```lua
+local KIDzUI = loadstring(game:HttpGet("https://github.com/KIDZ5/KIDzUIx2/releases/latest/download/bundled.luau"))()
+
+local window = KIDzUI:CreateWindow({
+    name = "Example",
+    subtitle = "KIDzUI Gen2",
+})
+
+local tab = window:CreateTab({ name = "Home", icon = 93364949241311 })
+
+tab:CreateToggle({
+    name = "Auto Sprint",
+    callback = function(value) print(value) end,
+})
+```
+
+Stable is the release. [Preview](/kidzui-gen2/preview) documents how to build the current `main` source locally before it is published as a release.
+
+## Highlights
+
+<CardGroup cols={2}>
+  <Card title="Undetectable by design" icon="shield-check">
+    Built entirely in code with no kidzui-marketplace model. [Secure mode](/kidzui-gen2/secure-mode) leaves nothing an anti-cheat can fingerprint.
+  </Card>
+  <Card title="Saves itself" icon="save">
+    Pass a `configuration` table and every value persists and restores as its original type. No boilerplate. See [Saving](/kidzui-gen2/saving).
+  </Card>
+  <Card title="Themed at runtime" icon="palette">
+    Six built-in themes, or bring your own. Swap it live and every colour tweens across. See [Themes](/kidzui-gen2/themes).
+  </Card>
+  <Card title="Speaks every language" icon="languages">
+    Translate every label at runtime from a table or your own resolver. See [Localization](/kidzui-gen2/localization).
+  </Card>
+</CardGroup>
+
+## Start here
+
+<CardGroup cols={2}>
+  <Card title="Getting started" icon="arrow-right" href="/kidzui-gen2/getting-started">
+    Load the library and build your first window.
+  </Card>
+  <Card title="Windows" icon="app-window" href="/kidzui-gen2/windows">
+    Every window property and method.
+  </Card>
+  <Card title="Elements" icon="square-mouse-pointer" href="/kidzui-gen2/elements/overview">
+    Buttons, toggles, sliders, and the rest.
+  </Card>
+  <Card title="Themes" icon="palette" href="/kidzui-gen2/themes">
+    Restyle everything to match your script.
+  </Card>
+</CardGroup>
+
+## Conventions
+
+Every property is optional unless marked required. Properties are camelCase, and PascalCase spellings work too, so `name` and `Name` both land.
+
+**Icons.** Anywhere an `icon` is accepted, pass an asset id number or an `rbxassetid://`, `rbxthumb://`, or `rbxasset://` string. Pass `nil`, `0`, or `""` for none.
+
+**Flags.** Value elements save on their own under a key derived from their name. Pass an explicit `flag` when you want a stable key of your own. See [Saving](/kidzui-gen2/saving).
+
+**Reordering.** Every element handle can be moved within its tab with `MoveTo(index)`, `MoveToTop()`, `MoveToBottom()`, `MoveUp()`, and `MoveDown()`.

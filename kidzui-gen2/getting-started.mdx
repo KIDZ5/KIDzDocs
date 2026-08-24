@@ -1,0 +1,84 @@
+---
+title: Getting started
+description: Load KIDzUI Gen2 and build your first window in a few lines.
+icon: rocket
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/kidzui-project-banner.mdx'
+
+<KIDzProjectBanner />
+
+## Load the library
+
+Add one line at the top of your script to pull in KIDzUI Gen2.
+
+```lua
+local KIDzUI = loadstring(game:HttpGet("https://github.com/KIDZ5/KIDzUIx2/releases/latest/download/bundled.luau"))()
+```
+
+Stable is the release, and what your scripts should load. For unreleased work from `dev`, build the preview bundle from the KIDzUI repository instead of pointing at an invented public preview URL. See [Preview](/kidzui-gen2/preview).
+
+## Build a window
+
+A window is the entry point. Create one, add a tab, and fill it with elements.
+
+```lua
+local window = KIDzUI:CreateWindow({
+    name = "Example Hub",
+    subtitle = "KIDzUI Gen2",
+})
+
+local tab = window:CreateTab({ name = "Home", icon = 93364949241311 })
+
+tab:CreateButton({
+    name = "Say hello",
+    callback = function()
+        window:Notify({ title = "Hello", content = "Your first element works." })
+    end,
+})
+
+tab:CreateToggle({
+    name = "Auto Sprint",
+    callback = function(value)
+        print("Auto Sprint:", value)
+    end,
+})
+```
+
+The first visible tab opens on its own, so there is nothing else to wire up.
+
+## Turn on saving
+
+Pass a `configuration` table and the window remembers every value between sessions. Nothing else is required, and each value restores as its original type.
+
+```lua
+local window = KIDzUI:CreateWindow({
+    name = "Example Hub",
+    configuration = {
+        autoSave = true,
+        autoLoad = true,
+        fileName = "ExampleHub",
+    },
+})
+```
+
+<Card title="How saving works" icon="save" href="/kidzui-gen2/saving">
+  Flags, multiple configurations, and reading values back out.
+</Card>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Windows" icon="app-window" href="/kidzui-gen2/windows">
+    Titles, tags, themes, and every window method.
+  </Card>
+  <Card title="Tabs and groups" icon="layout-grid" href="/kidzui-gen2/tabs">
+    Organise a tab into sections, columns, and grids.
+  </Card>
+  <Card title="Elements" icon="square-mouse-pointer" href="/kidzui-gen2/elements/overview">
+    Every control you can drop into a tab.
+  </Card>
+  <Card title="Secure mode" icon="shield-check" href="/kidzui-gen2/secure-mode">
+    Ship a build with nothing to fingerprint.
+  </Card>
+</CardGroup>

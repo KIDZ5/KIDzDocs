@@ -1,0 +1,32 @@
+---
+title: กำลังมาแรง
+description: Script ที่กำลังได้รับความสนใจ จัดอันดับด้วย ranking score
+---
+
+<Warning>`api.kidzui.example` เป็น placeholder ของ API contract จนกว่าจะมี backend จริง</Warning>
+
+Endpoint นี้คืน Script อันดับสูงตาม ranking score ซึ่งสเปกคำนวณจาก vote, ความเร็วของ view ล่าสุด และความสดใหม่ โดย ranking สามารถคำนวณเป็นรอบและ cache response เพื่อลด load
+
+```bash
+curl "https://api.kidzui.example/v1/scripts/trending?max=20"
+```
+
+## พารามิเตอร์คำค้น
+
+<ParamField query="max" type="integer" default="20">จำนวน Script สูงสุดตาม tier</ParamField>
+<ParamField query="placeId" type="integer">จำกัด Trending ให้อยู่ในเกมที่ระบุ</ParamField>
+
+## การตอบกลับ
+
+<ResponseField name="result.scripts" type="Script[]">รายการ Script เรียงจาก score สูงไปต่ำ</ResponseField>
+
+```json
+{
+  "result": {
+    "max": 20,
+    "scripts": [
+      { "id": "lst_…", "title": "…", "score": 6.12, "views": 40213, "loadstring": "https://scripts.kidzui.example/…" }
+    ]
+  }
+}
+```

@@ -1,0 +1,61 @@
+---
+title: แท็บและกลุ่ม
+description: จัด window เป็น tab, section และ grid
+icon: layout-grid
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzProjectBanner />
+
+## แท็บ
+
+`window:CreateTab(props)` เพิ่ม tab ลงใน sidebar โดย tab ที่มองเห็นตัวแรกจะเปิดอัตโนมัติ Tab ต้องมีอย่างน้อย `name` หรือ `icon` อย่างใดอย่างหนึ่ง
+
+```lua
+local tab = window:CreateTab({ name = "Combat", icon = 93364949241311 })
+```
+
+<ResponseField name="name" type="string">
+  ชื่อที่แสดงของ tab
+</ResponseField>
+
+<ResponseField name="icon" type="string | number">
+  Icon ที่แสดงข้างชื่อ
+</ResponseField>
+
+Tab สามารถสร้าง element ทุกชนิด รวมถึง section และ group และมี method `Select(noAnimation?)`, `Deselect(noAnimation?)`, และ `Remove()` หากส่ง `true` ให้ select/deselect จะทำงานโดยไม่เล่น animation
+
+## ส่วนย่อย
+
+Section คือหัวข้อสำหรับแบ่งกลุ่ม control ด้านล่าง `CreateSection` คืน handle ที่สามารถจัดลำดับใหม่ได้เหมือน element อื่น
+
+```lua
+tab:CreateSection({ name = "Aiming", icon = 93364949241311 })
+```
+
+## กลุ่ม
+
+Group ใช้จัด child ตามแกนเดียว และสามารถซ้อน group ได้ ดังนั้น row ที่มี column หลายตัวจึงใช้สร้าง grid ได้ กำหนด `direction` เป็น `"row"` ซึ่งเป็นค่าเริ่มต้น หรือ `"column"`; ใช้ `"horizontal"` และ `"vertical"` เป็น alias ได้เช่นกัน
+
+<Frame>
+  <img src="/kidzui-images/kidzui-gen2/groups.png" alt="grid สองคอลัมน์ที่สร้างจาก group ซ้อนกัน" />
+</Frame>
+
+```lua
+local grid = tab:CreateGroup()
+
+local left = grid:CreateGroup({ direction = "column" })
+left:CreateToggle({ name = "Aimbot" })
+left:CreateToggle({ name = "Triggerbot" })
+
+local right = grid:CreateGroup({ direction = "column" })
+right:CreateToggle({ name = "ESP" })
+right:CreateToggle({ name = "Tracers" })
+```
+
+Row รองรับ element ขนาดกะทัดรัด เช่น button, toggle, stat รวมถึง slider และจะ wrap ขึ้นบรรทัดใหม่เมื่อพื้นที่เต็ม ส่วน column รองรับ dropdown และ section ด้วย Group เองก็มี `CreateSection` และ `CreateGroup`
+
+<Note>
+  Input, keybind และ color picker ใช้ความกว้างเต็มและอยู่ระดับ tab ให้สร้าง element เหล่านี้บน tab โดยตรง ไม่ควรใส่ไว้ใน group
+</Note>

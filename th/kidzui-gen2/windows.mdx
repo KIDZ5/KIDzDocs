@@ -1,0 +1,196 @@
+---
+title: หน้าต่าง
+description: สร้าง window และควบคุมมันใน runtime โดยทุกส่วนของ UI จะอ้างอิงผ่าน window handle
+icon: app-window
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzProjectBanner />
+
+`KIDzUI:CreateWindow(props)` ใช้สร้าง window และคืนค่า handle ของมันกลับมา Tab, tag, notification, popup และการเปลี่ยน theme ทั้งหมดจะเรียกผ่าน handle ตัวนี้
+
+<Frame>
+  <img src="/kidzui-images/kidzui-gen2/window.png" alt="หน้าต่าง KIDzUI Gen2 ที่มี tab และ element" />
+</Frame>
+
+```lua
+local window = KIDzUI:CreateWindow({
+    name = "Example Hub",
+    subtitle = "KIDzUI Gen2",
+    theme = "cobalt",
+})
+```
+
+## คุณสมบัติ
+
+<ResponseField name="name" type="string" default='"KIDzUI Window"'>
+  ชื่อของ window
+</ResponseField>
+
+<ResponseField name="subtitle" type="string">
+  ข้อความบรรทัดเล็กที่แสดงใต้ title
+</ResponseField>
+
+<ResponseField name="theme" type="string | table" default='"default"'>
+  ชื่อ theme ที่มีในตัว (`"default"`, `"cobalt"`, `"ember"`, `"amethyst"`, `"frost"`, `"rose"`) หรือ theme table ของคุณเอง ดู [Themes](/th/kidzui-gen2/themes)
+</ResponseField>
+
+<ResponseField name="icon" type="string | number">
+  Icon ที่แสดงข้าง title
+</ResponseField>
+
+<ResponseField name="showName" type="string" default='"KIDzUI"'>
+  Label บน pill ขนาดเล็กที่แสดงเมื่อ window ถูกซ่อน
+</ResponseField>
+
+<ResponseField name="showIcon" type="string | number" default="KIDzUI icon">
+  Icon บน pill ขนาดเล็กเมื่อ window ถูกซ่อน
+</ResponseField>
+
+<ResponseField name="configuration" type="table">
+  เปิดระบบบันทึกค่า ดู [การบันทึก](/th/kidzui-gen2/saving)
+
+  <Expandable title="ตัวเลือกของ configuration">
+    <ResponseField name="autoSave" type="boolean">
+      บันทึกทุกครั้งที่ค่าเปลี่ยน
+    </ResponseField>
+    <ResponseField name="autoLoad" type="boolean">
+      โหลดสถานะที่บันทึกไว้เมื่อ window เปิดครั้งแรก
+    </ResponseField>
+    <ResponseField name="fileName" type="string" default="window name">
+      ชื่อไฟล์ที่ใช้เก็บค่า
+    </ResponseField>
+    <ResponseField name="customFolder" type="string">
+      โฟลเดอร์เพิ่มเติมสำหรับเก็บไฟล์ หากต้องการแยกตำแหน่ง
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="locale" type="string" default="player's locale">
+  ล็อกภาษาที่ต้องการใช้ หากไม่กำหนด จะตามภาษา Roblox ของผู้เล่น ดู [Localization](/th/kidzui-gen2/localization)
+</ResponseField>
+
+<ResponseField name="translations" type="table">
+  ตารางคำแปลแยกตามรหัสภาษา
+</ResponseField>
+
+<ResponseField name="translator" type="function">
+  ตัวแก้คำแปลแบบกำหนดเอง ใช้แทนตารางคำแปล
+</ResponseField>
+
+<ResponseField name="fallbackFont" type="Enum.Font | Font" default="BuilderSans">
+  ฟอนต์สำรองที่ใช้ในโหมดปลอดภัยระหว่างรอฟอนต์ของแบรนด์ดาวน์โหลด
+</ResponseField>
+
+## เมธอด
+
+ตัวอ้างอิงของหน้าต่างมีเมธอดสำหรับควบคุม UI ระหว่างการทำงานดังต่อไปนี้
+
+### การสร้าง UI
+
+<ResponseField name="CreateTab(props)" type="Tab">
+  เพิ่ม tab ดู [Tabs และ groups](/th/kidzui-gen2/tabs)
+</ResponseField>
+
+<ResponseField name="CreateTag(props)" type="Tag">
+  เพิ่ม pill ข้าง title ดู [Tags](/th/kidzui-gen2/tags)
+</ResponseField>
+
+### ข้อความและการแจ้งเตือน
+
+<ResponseField name="Notify(props)">
+  แสดงการ์ดแจ้งเตือนที่มุมหน้าจอ ดู [Notifications](/th/kidzui-gen2/notifications)
+</ResponseField>
+
+<ResponseField name="Toast(props)">
+  แสดงข้อความสั้นที่เลื่อนลงมาจากด้านบน ดู [Notifications](/th/kidzui-gen2/notifications)
+</ResponseField>
+
+<ResponseField name="Popup(props)" type="Popup">
+  แสดงกล่องโต้ตอบหรือบันทึกการเปลี่ยนแปลงเหนือฉากหลังที่ถูกทำให้มืดลง ดู [Popups](/th/kidzui-gen2/popups)
+</ResponseField>
+
+### การแสดงผล
+
+<ResponseField name="Show()">
+  แสดง window
+</ResponseField>
+
+<ResponseField name="Hide()">
+  ซ่อน window
+</ResponseField>
+
+<ResponseField name="ToggleHide()">
+  สลับระหว่างแสดงและซ่อน
+</ResponseField>
+
+<ResponseField name="ToggleMinimise()">
+  ย่อ window เหลือเฉพาะ top bar
+</ResponseField>
+
+<ResponseField name="Navigate(tab)">
+  ไปยัง tab ด้วย handle หรือชื่อของ tab และเลือก tab นั้นให้แถบ tab เลื่อนไปตาม เทียบเท่ากับ `tab:Select()`
+</ResponseField>
+
+<ResponseField name="Unload()">
+  ทำลาย interface ทั้งหมด
+</ResponseField>
+
+<ResponseField name=".unloaded" type="boolean">
+  เป็น `true` หลังจาก `Unload` ทำงานแล้ว หลังจากนั้น handle นี้ไม่ควรถูกใช้ต่อ
+</ResponseField>
+
+### ธีมและภาษา
+
+<ResponseField name="ChangeTheme(theme)">
+  เปลี่ยนหน้าตาทั้งหมดระหว่างการทำงาน สีและค่าตัวเลขจะ tween ส่วน corner radius, font และ gradient จะถูกใช้ทันที
+</ResponseField>
+
+<ResponseField name="SetLocale(id)">
+  เปลี่ยน label ทั้งหมดไปเป็นภาษาอื่นแบบสด
+</ResponseField>
+
+<ResponseField name="SetTranslator(fn)">
+  เปลี่ยน resolver สำหรับข้อความ
+</ResponseField>
+
+<ResponseField name="RegisterTranslations(t)">
+  เพิ่มชุดภาษาในระหว่างการทำงาน
+</ResponseField>
+
+### การบันทึก
+
+<ResponseField name="Save(name?)" type="boolean">
+  บันทึกทันที หากส่งชื่อเข้าไปจะบันทึกไปยัง configuration ชื่อนั้น หากไม่ส่งจะใช้ไฟล์ default
+</ResponseField>
+
+<ResponseField name="Load(name?)" type="boolean">
+  โหลด configuration ทันที
+</ResponseField>
+
+<ResponseField name="ListConfigs()" type="{ string }">
+  คืนรายชื่อ configuration ที่บันทึกไว้
+</ResponseField>
+
+<ResponseField name="DeleteConfig(name)" type="boolean">
+  ลบ configuration ตามชื่อ
+</ResponseField>
+
+<ResponseField name="GetPath()" type="string, string">
+  คืน directory และ full path ของไฟล์ config
+</ResponseField>
+
+<ResponseField name="Get(flag)" type="any">
+  อ่านค่าที่บันทึกไว้ด้วย flag และอ่านได้ผ่าน `window.Flags[flag]` เช่นกัน
+</ResponseField>
+
+<ResponseField name="Set(flag, value)" type="boolean">
+  เขียนค่าด้วย flag พร้อมอัปเดต UI และเรียก callback คืน `false` หากไม่พบ flag นั้น
+</ResponseField>
+
+```lua
+window:Navigate("Home")
+window:ChangeTheme("ember")
+window:ToggleHide()
+```

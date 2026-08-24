@@ -1,0 +1,118 @@
+---
+title: ธีม
+description: มี theme ในตัวหกแบบ หรือสร้างของคุณเอง และเปลี่ยนแบบสดได้โดยให้สี tween อย่างนุ่มนวล
+icon: swatch-book
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzProjectBanner />
+
+กำหนด `theme` เป็นชื่อ theme ในตัวหรือเป็น table ก็ได้ และเปลี่ยนเมื่อไรก็ได้ด้วย `window:ChangeTheme(theme)` สีและค่าตัวเลขจะ tween ไปยังค่าใหม่เพื่อให้การเปลี่ยนดูต่อเนื่อง ส่วน corner radius, font และ gradient จะถูกใช้ทันที
+
+```lua
+KIDzUI:CreateWindow({ name = "Example", theme = "cobalt" })
+
+window:ChangeTheme("ember")
+```
+
+## ธีมที่มีในตัว
+
+<CardGroup cols={3}>
+  <Card title="Default" />
+  <Card title="Cobalt" />
+  <Card title="Ember" />
+  <Card title="Amethyst" />
+  <Card title="Frost" />
+  <Card title="Rose" />
+</CardGroup>
+
+ส่งค่าเป็น `"default"`, `"cobalt"`, `"ember"`, `"amethyst"`, `"frost"`, หรือ `"rose"`
+
+## ธีมแบบกำหนดเอง
+
+Custom theme ระบุเฉพาะ key ที่ต้องการเปลี่ยนได้ ตอน `CreateWindow` key ที่ไม่ได้กำหนดจะใช้ค่าจาก default ยกเว้น stroke: หากกำหนด fill แต่ไม่กำหนด stroke key (`ElementStroke`, `ElementStrokeGradient`, `ElementStrokeHover`, `TabStroke`) ระบบจะ derive stroke จาก fill ให้ เพื่อให้ theme ที่เปลี่ยนเฉพาะสียังดูสมดุล
+
+หากเรียก `ChangeTheme` ภายหลังด้วย table ที่มีบาง key ค่านั้นจะ overlay บน theme ปัจจุบัน หากต้องการ reset key ที่ไม่ได้ระบุให้กลับค่าเดิม ให้เปลี่ยนไปใช้ชื่อ built-in theme แทน Key ที่เป็น `ColorSequence` สามารถรับ `Color3` เดี่ยวได้ ระบบจะขยายเป็น flat gradient ให้อัตโนมัติ
+
+```lua
+-- Recolour just the tab selector. Everything else stays default.
+KIDzUI:CreateWindow({
+    theme = {
+        TabColor = Color3.fromRGB(255, 255, 255),
+        TabBackground = ColorSequence.new(Color3.fromRGB(24, 132, 246), Color3.fromRGB(12, 108, 230)),
+        TabStroke = ColorSequence.new(Color3.fromRGB(96, 176, 255), Color3.fromRGB(40, 132, 246)),
+    },
+})
+```
+
+## คีย์ของธีม
+
+<AccordionGroup>
+  <Accordion title="Window และรูปทรง">
+    | Key | Type | ความหมาย |
+    | --- | --- | --- |
+    | `CornerRoundness` | `UDim` | รัศมีมุมของ window |
+    | `WindowColor` | `ColorSequence` | พื้นหลังของ window |
+    | `ShadowColor` | `Color3` | สีเงาหลัง window, notification, toast และ popup |
+    | `LiveAnimation` | `boolean` | เลื่อน gradient ของ window เพื่อให้พื้นหลังมีการเคลื่อนไหว |
+    | `PillCornerRadius` | `UDim` | รัศมีมุมของ tab pill และ collapsed icon |
+    | `ElementCornerRadius` | `UDim` | รัศมีมุมของ element |
+    | `SurfaceStroke` | `Color3` | เส้นขอบบาง ๆ ของ window, field, toast และ popup |
+  </Accordion>
+  <Accordion title="ข้อความและ font">
+    | Key | Type | ความหมาย |
+    | --- | --- | --- |
+    | `TitleFont` / `Font` | `Font` | Font ของ heading และ body |
+    | `ContentColor` | `Color3` | สีข้อความของ element |
+    | `TitlingColor` | `Color3` | สี title และข้อความบน top bar |
+    | `ElementTextHoverColor` | `Color3` | สีข้อความ element ตอน hover |
+    | `ActionColor` | `Color3` | สี icon บน top bar |
+  </Accordion>
+  <Accordion title="แท็บ">
+    | Key | Type | ความหมาย |
+    | --- | --- | --- |
+    | `TabColor` | `Color3` | สีข้อความและ icon ของ tab |
+    | `TabBackground` | `ColorSequence` | สี fill ของ tab pill |
+    | `TabStroke` | `ColorSequence` | เส้นขอบของ tab pill |
+  </Accordion>
+  <Accordion title="องค์ประกอบ">
+    | Key | Type | ความหมาย |
+    | --- | --- | --- |
+    | `ElementStroke` | `Color3` | เส้นขอบ element |
+    | `ElementGradient` | `ColorSequence` | สี fill ของ element |
+    | `ElementStrokeGradient` | `ColorSequence` | gradient บนเส้นขอบ |
+    | `ElementTransparency` | `number` | ความโปร่งใสของ fill |
+    | `ElementStrokeTransparency` | `number` | ความโปร่งใสของเส้นขอบ |
+    | `ElementStrokeHover` | `Color3` | สีเส้นขอบตอน hover |
+    | `ElementStrokeHoverTransparency` | `number` | ความโปร่งใสของเส้นขอบตอน hover |
+    | `StatBackground` | `Color3` | พื้นหลัง stat card |
+  </Accordion>
+  <Accordion title="ตัวควบคุม">
+    | Key | Type | ความหมาย |
+    | --- | --- | --- |
+    | `AccentColor` / `AccentStroke` | `Color3` | สี active ของ toggle, slider glow และปุ่ม primary ใน popup |
+    | `AccentGlow` | `number` | ความโปร่งใสของ glow; `1` คือซ่อน glow |
+    | `SliderBackground` | `Color3` | พื้นหลัง track ของ slider |
+    | `SliderBackgroundHover` | `Color3` | สี track ตอน hover |
+    | `SliderProgress` | `ColorSequence` | สีส่วน progress |
+    | `SliderStroke` | `Color3` | เส้นขอบ slider |
+    | `SliderHandle` | `Color3` | handle ที่ใช้ลาก slider |
+    | `ToggleTrack` | `Color3` | track ของ toggle |
+    | `ToggleTrackTransparency` | `number` | ความโปร่งใสของ track |
+    | `ToggleKnobOff` | `Color3` | สี knob ตอน off; ตอน on ใช้ `AccentColor` |
+    | `ToggleKnobOffTransparency` | `number` | ความโปร่งใสของ knob ตอน off |
+    | `DarkToggleOverlay` | `boolean` | ใส่ overlay มืดบน toggle เหมาะกับ track สีอ่อน |
+    | `DropdownHighlight` | `Color3` | สี highlight ของตัวเลือกที่เลือก |
+  </Accordion>
+  <Accordion title="ฟิลด์และปุ่ม">
+    | Key | Type | ความหมาย |
+    | --- | --- | --- |
+    | `FieldBackground` | `Color3` | สีพื้นของ input และ keybind field |
+    | `FieldTransparency` | `number` | ความโปร่งใสของ field |
+    | `FieldGlow` | `Color3` | glow ด้านหลัง input และ keybind |
+    | `PlaceholderColor` | `Color3` | สี placeholder ของ input และ search |
+    | `NeutralButton` / `NeutralButtonHover` / `NeutralButtonStroke` | `Color3` | สี fill, hover และขอบของปุ่ม neutral ใน popup |
+    | `ErrorColor` / `ErrorStrokeColor` | `Color3` | สี flash เมื่อเกิด error |
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,169 @@
+---
+title: หน้าต่าง
+description: วิธีสร้างและจัดการ Window, Tab, Section และตัวเลือกหลักของ KIDzUI Legacy
+---
+
+import KIDzUIGen2Banner from '/kidzui-snippets/th-gen2-banner.mdx'
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzUIGen2Banner />
+<KIDzProjectBanner />
+
+## สร้างหน้าต่าง
+
+`KIDzUI:CreateWindow()` คือจุดเริ่มต้นของ UI ให้เรียกหนึ่งครั้งหลังจากโหลดไลบรารี
+
+```lua
+local Window = KIDzUI:CreateWindow({
+   Name = "KIDzUI Example Window",
+   Icon = 0,
+   LoadingTitle = "KIDzUI Interface Suite",
+   LoadingSubtitle = "by KIDz",
+   ShowText = "KIDzUI",
+   Theme = "Default",
+
+   ToggleUIKeybind = "K",
+
+   DisableKIDzUIPrompts = false,
+   DisableBuildWarnings = false,
+
+   -- ScriptID = "sid_xxxxxxxxxxxx", -- ใช้เมื่อคุณมี backend ของ KIDz Developer Platform จริง
+
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = nil,
+      FileName = "Big Hub"
+   },
+
+   Discord = {
+      Enabled = false,
+      Invite = "noinvitelink",
+      RememberJoins = true
+   },
+
+   KeySystem = false,
+   KeySettings = {
+      Title = "Untitled",
+      Subtitle = "Key System",
+      Note = "No method of obtaining the key is provided",
+      FileName = "Key",
+      SaveKey = true,
+      GrabKeyFromSite = false,
+      Key = {"Hello"}
+   }
+})
+```
+
+### ตัวเลือก
+
+<ResponseField name="Name" type="string" required>ชื่อที่แสดงใน header ของ Window</ResponseField>
+<ResponseField name="Icon" type="number | string">ไอคอนบน topbar ใช้ Roblox image ID แบบตัวเลข, ชื่อ Lucide icon แบบ string หรือ `0` เพื่อไม่แสดงไอคอน</ResponseField>
+<ResponseField name="LoadingTitle" type="string">หัวข้อบนหน้าจอ Loading</ResponseField>
+<ResponseField name="LoadingSubtitle" type="string">ข้อความรองบนหน้าจอ Loading</ResponseField>
+<ResponseField name="ShowText" type="string">ข้อความที่แสดงให้ผู้ใช้มือถือกดเพื่อเปิด UI กลับมา</ResponseField>
+<ResponseField name="Theme" type="string | table">Theme ที่ใช้ รองรับชื่อ Theme หรือ custom table ดู [Themes](/th/kidzui-legacy/themes)</ResponseField>
+<ResponseField name="ToggleUIKeybind" type="string | Enum.KeyCode">ปุ่มที่ใช้สลับการมองเห็นของ UI</ResponseField>
+<ResponseField name="DisableKIDzUIPrompts" type="boolean">ปิด prompt ภายในของ KIDzUI</ResponseField>
+<ResponseField name="DisableBuildWarnings" type="boolean">ปิด warning เมื่อ version ของสคริปต์และ interface ไม่ตรงกัน</ResponseField>
+<ResponseField name="ScriptID" type="string">ใช้เชื่อมสคริปต์กับ KIDz Developer Platform เมื่อคุณมี backend endpoint จริง ฟิลด์นี้เกี่ยวข้องกับ analytics, managed keys และ hosted script delivery</ResponseField>
+
+<ResponseField name="ConfigurationSaving" type="object">
+  ควบคุมระบบบันทึก configuration อัตโนมัติ
+  <Expandable title="ตัวเลือก ConfigurationSaving">
+    <ResponseField name="Enabled" type="boolean">เปิดระบบบันทึก configuration</ResponseField>
+    <ResponseField name="FolderName" type="string | nil">ชื่อโฟลเดอร์สำหรับไฟล์ config หากเป็น `nil` จะใช้ค่า default</ResponseField>
+    <ResponseField name="FileName" type="string">ชื่อไฟล์ config ที่บันทึก</ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="Discord" type="object">
+  ใช้ prompt ให้ผู้ใช้เข้าร่วม Discord บน executor ที่รองรับ
+  <Expandable title="ตัวเลือก Discord">
+    <ResponseField name="Enabled" type="boolean">เปิด Discord join prompt</ResponseField>
+    <ResponseField name="Invite" type="string">Invite code โดยไม่ใส่ `discord.gg/` เช่น `discord.gg/ABCD` ให้ใช้ `"ABCD"`</ResponseField>
+    <ResponseField name="RememberJoins" type="boolean">เมื่อเป็น `true` จะถามเพียงครั้งเดียว เมื่อเป็น `false` จะถามทุกครั้งที่โหลด</ResponseField>
+  </Expandable>
+</ResponseField>
+
+<Warning>
+  Key system UI ของ Legacy ใช้ Roblox model สำหรับแสดง prompt ใน [Secure Mode](/th/kidzui-legacy/secure-mode) ส่วน UI นี้จะถูกบล็อก ผู้ใช้ที่ยังไม่มี saved key จาก session ก่อนหน้าจึงไม่สามารถผ่าน prompt ได้
+</Warning>
+
+<ResponseField name="KeySystem" type="boolean">เปิดระบบ Key และตั้งค่าผ่าน `KeySettings`</ResponseField>
+<ResponseField name="KeySettings" type="object">
+  การตั้งค่าของ Key system ใช้เฉพาะเมื่อ `KeySystem` เป็น `true`
+  <Expandable title="ตัวเลือก KeySettings">
+    <ResponseField name="Title" type="string">หัวข้อบน key prompt</ResponseField>
+    <ResponseField name="Subtitle" type="string">ข้อความรองบน key prompt</ResponseField>
+    <ResponseField name="Note" type="string">คำอธิบายวิธีรับ key ที่แสดงให้ผู้ใช้</ResponseField>
+    <ResponseField name="FileName" type="string">ชื่อไฟล์สำหรับบันทึก key ในเครื่อง ควรใช้ชื่อเฉพาะเพื่อลดการชนกับสคริปต์อื่น</ResponseField>
+    <ResponseField name="SaveKey" type="boolean">เมื่อเป็น `true` ระบบจะบันทึก key เพื่อไม่ต้องกรอกใหม่ การเปลี่ยน key ภายหลังจะทำให้ saved key เดิมใช้ไม่ได้</ResponseField>
+    <ResponseField name="GrabKeyFromSite" type="boolean">เมื่อเป็น `true` KIDzUI จะดึง key จาก URL ที่ระบุใน `Key`</ResponseField>
+    <ResponseField name="Key" type="table">รายการ key ที่ยอมรับ หรือ RAW file URL เมื่อใช้ `GrabKeyFromSite = true`</ResponseField>
+  </Expandable>
+</ResponseField>
+
+<Note>
+  เอกสารชุดนี้ไม่มี public KIDz Developer Platform endpoint ที่ตรวจสอบแล้ว จึงไม่ใส่ลิงก์ backend ปลอมไว้ในหน้า หากคุณเปิดบริการ backend จริงภายหลังให้ใส่ endpoint ที่ตรวจสอบแล้วก่อนเผยแพร่
+</Note>
+
+## สร้างแท็บ
+
+Tab คือส่วนระดับบนภายใน Window และแต่ละ Tab มี element ของตัวเองได้
+
+```lua
+local Tab = Window:CreateTab("Tab Example", 4483362458) -- Title, Image
+```
+
+### รองรับไอคอน Lucide
+
+ใช้ชื่อ [Lucide icon](https://lucide.dev/icons/) แทน Roblox image ID ได้
+
+```lua
+local Tab = Window:CreateTab("Tab Example", "rewind")
+```
+
+<Note>
+  Lucide บางไอคอนไม่ได้รองรับทั้งหมด ดูรายการที่ [lucide-roblox](https://github.com/latte-soft/lucide-roblox/tree/master/icons/compiled/48px) เครดิตให้ Lucide และ Latte Softworks
+</Note>
+
+## สร้างส่วน
+
+Section ใช้เพิ่มหัวข้อแบ่งกลุ่มภายใน Tab
+
+```lua
+local Section = Tab:CreateSection("Section Example")
+```
+
+อัปเดตข้อความของ Section ด้วย
+
+```lua
+Section:Set("Section Example")
+```
+
+## สร้างเส้นแบ่ง
+
+Divider เพิ่มเส้นแนวนอนสำหรับแบ่งเนื้อหาภายใน Tab
+
+```lua
+local Divider = Tab:CreateDivider()
+```
+
+เปลี่ยนการมองเห็นของ Divider
+
+```lua
+Divider:Set(false)
+```
+
+## การมองเห็น UI
+
+```lua
+KIDzUI:SetVisibility(false)
+KIDzUI:IsVisible()
+```
+
+## ปิดและทำลายอินเทอร์เฟซ
+
+```lua
+KIDzUI:Destroy()
+```

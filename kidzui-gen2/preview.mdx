@@ -1,0 +1,42 @@
+---
+title: Preview
+description: Build the current KIDzUI source locally before it is published as a release.
+icon: flask-conical
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/kidzui-project-banner.mdx'
+
+<KIDzProjectBanner />
+
+The KIDzUIx2 repository currently uses `main` as its default development branch. Build directly from `main` when you want to test source that has not been published as a release yet.
+
+```bash
+git clone --branch main https://github.com/KIDZ5/KIDzUIx2.git
+cd KIDzUIx2
+make install
+make bundle
+```
+
+The generated preview bundle is `build/bundled.luau`. Host or load that file in the same way you normally distribute your development builds.
+
+Everything on stable works the same way here. Preview also carries elements and options that stable does not have yet, and those are marked **Preview** in the sidebar and again at the top of their page.
+
+## Not for what you ship
+
+A source build from `main` is not a supported release. It can change before the next stable release. Pages for features that only exist here say so at the top.
+
+Scripts you hand to other people should load the stable release:
+
+```lua
+local KIDzUI = loadstring(game:HttpGet("https://github.com/KIDZ5/KIDzUIx2/releases/latest/download/bundled.luau"))()
+```
+
+## Which build you are on
+
+The bundle opens with a header comment naming the version and the commit it was built from.
+
+```lua
+-- KIDzUI Gen2 v1.2.0-preview (a1b2c3d, 2026-08-20)
+```
+
+Quote that line when you report anything you hit on preview.

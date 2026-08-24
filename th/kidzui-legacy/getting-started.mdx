@@ -1,0 +1,40 @@
+---
+title: การโหลดไลบรารี
+description: วิธีโหลด KIDzUI เข้าในสคริปต์และเปิดใช้งานระบบบันทึก configuration
+---
+
+import KIDzUIGen2Banner from '/kidzui-snippets/th-gen2-banner.mdx'
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzUIGen2Banner />
+<KIDzProjectBanner />
+
+## โหลด KIDzUI
+
+เพิ่มบรรทัดต่อไปนี้ไว้ด้านบนของสคริปต์เพื่อโหลด KIDzUI library
+
+```lua
+local KIDzUI = loadstring(game:HttpGet('https://github.com/KIDZ5/KIDzUIx2/releases/latest/download/bundled.luau'))()
+```
+
+## เปิดระบบบันทึก Configuration
+
+Configuration saving ช่วยให้ KIDzUI บันทึกและคืนค่า element ระหว่าง session โดยอัตโนมัติ
+
+<Steps>
+  <Step title="เปิด ConfigurationSaving ใน CreateWindow">
+    ตั้ง `ConfigurationSaving.Enabled` เป็น `true` และกำหนด `FileName` ตอนเรียก `CreateWindow`
+  </Step>
+  <Step title="กำหนด Flag ที่ไม่ซ้ำให้แต่ละ element">
+    Element ที่รองรับ configuration saving จะมี field `Flag` ควรใช้ค่าไม่ซ้ำกันเพื่อป้องกันการชนของข้อมูล
+  </Step>
+  <Step title="เรียก LoadConfiguration หลังสร้าง element ครบแล้ว">
+    วาง `KIDzUI:LoadConfiguration()` หลังจากสร้าง element ทั้งหมดในสคริปต์
+
+    ```lua
+    KIDzUI:LoadConfiguration()
+    ```
+  </Step>
+</Steps>
+
+หลังจากนี้ KIDzUI จะบันทึกและคืนค่า configuration โดยอัตโนมัติทุกครั้งที่โหลด

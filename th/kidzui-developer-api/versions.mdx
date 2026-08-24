@@ -1,0 +1,43 @@
+---
+title: เวอร์ชันสคริปต์
+description: แสดง Script version และ Rollback ไปยัง release ก่อนหน้าผ่าน Developer Platform API
+---
+
+<Warning>`api.kidzui.example` เป็น placeholder จนกว่าจะมี Developer Platform backend จริง</Warning>
+
+## แสดงเวอร์ชัน
+
+```text
+GET /v1/projects/:id/versions
+```
+
+คืน Script version ทั้งหมดพร้อม `current_version_id`
+
+```json
+{
+  "versions": [
+    {
+      "id": "v3f4a5b6-...",
+      "version_number": 3,
+      "uploaded_at": 1712345678,
+      "size_bytes": 24576,
+      "notes": "Fix auto-farm timing"
+    }
+  ],
+  "current_version_id": "v3f4a5b6-..."
+}
+```
+
+## ย้อนกลับเวอร์ชัน
+
+```text
+POST /v1/projects/:id/versions/rollback
+```
+
+ตั้ง active version ให้กลับไปเป็น release ก่อนหน้า โดยส่ง `version_id`
+
+```json
+{ "ok": true, "current_version_id": "v2e3d4c5-..." }
+```
+
+เหมาะสำหรับ workflow CI/CD ที่ต้องย้อนกลับเมื่อ monitoring ตรวจพบปัญหาหลัง deploy

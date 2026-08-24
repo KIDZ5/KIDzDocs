@@ -1,0 +1,84 @@
+---
+title: Slider
+description: Pick a number in a range by dragging.
+icon: sliders-horizontal
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/kidzui-project-banner.mdx'
+
+<KIDzProjectBanner />
+
+A slider picks a number between a minimum and a maximum. The callback fires as it moves.
+
+<Frame>
+  <img src="/kidzui-images/kidzui-gen2/window.png" alt="A slider set within its range" />
+</Frame>
+
+```lua
+tab:CreateSlider({
+    name = "Field of view",
+    range = { 70, 120 },
+    increment = 1,
+    value = 90,
+    suffix = "°",
+    callback = function(value)
+        workspace.CurrentCamera.FieldOfView = value
+    end,
+})
+```
+
+## Properties
+
+<ResponseField name="name" type="string">
+  The label.
+</ResponseField>
+
+<ResponseField name="description" type="string">
+  Hint text under the label. Optional.
+</ResponseField>
+
+<ResponseField name="icon" type="string | number">
+  An icon shown beside the label. Optional.
+</ResponseField>
+
+<ResponseField name="range" type="{ number }" default="{ 0, 100 }">
+  The bounds, as `{ min, max }`.
+</ResponseField>
+
+<ResponseField name="increment" type="number" default="1">
+  The step the slider snaps to, counted from `min`. Both bounds stay reachable even when the span isn't a whole number of steps.
+</ResponseField>
+
+<ResponseField name="value" type="number" default="min">
+  The initial value.
+</ResponseField>
+
+<ResponseField name="suffix" type="string">
+  A unit shown after the number.
+</ResponseField>
+
+<ResponseField name="minimal" type="boolean" default="false">
+  Show the track only, with no label. For dense rows.
+</ResponseField>
+
+<ResponseField name="flag" type="string" default="derived from name">
+  The save key. Optional.
+</ResponseField>
+
+<ResponseField name="forgetState" type="boolean" default="false">
+  Skip saving.
+</ResponseField>
+
+<ResponseField name="callback" type="function">
+  Runs with the new value as the slider moves.
+</ResponseField>
+
+## Handle
+
+<ResponseField name=".value" type="number">
+  The current value.
+</ResponseField>
+
+<ResponseField name="Set(value, skipCallback?)">
+  Set the value. Pass `true` as the second argument to skip the callback.
+</ResponseField>

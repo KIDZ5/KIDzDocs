@@ -1,0 +1,40 @@
+---
+title: สถิติ
+description: ตัวเลขแบบ read-only ที่เลื่อนตัวเลขเมื่อค่าเปลี่ยนและแสดงว่าค่าเปลี่ยนไปเท่าไร
+icon: trending-up
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+<KIDzProjectBanner />
+
+Stat ใช้แสดงตัวเลข เมื่อค่าเปลี่ยน digit จะ roll ไปยังค่าใหม่ และมี indicator ขนาดเล็กบอกระยะการเปลี่ยนแปลง Stat เป็น read-only และไม่ถูกบันทึก
+
+<Frame><img src="/kidzui-images/kidzui-gen2/stats.png" alt="Stat card พร้อมตัวเลขและ indicator การเปลี่ยนแปลง" /></Frame>
+
+```lua
+local revenue = tab:CreateStat({
+    name = "Revenue",
+    prefix = "$",
+    value = 12400,
+})
+
+revenue:Set(revenue.value + 500)
+```
+
+## คุณสมบัติ
+<ResponseField name="name" type="string">ป้ายชื่อ</ResponseField>
+<ResponseField name="description" type="string">ข้อความช่วยอธิบาย เป็น optional; stat แบบ compact ไม่มีพื้นที่และจะตัดค่านี้พร้อม warning</ResponseField>
+<ResponseField name="icon" type="string | number">ไอคอน (ไม่บังคับ)</ResponseField>
+<ResponseField name="value" type="number" default="0">ค่าเริ่มต้น</ResponseField>
+<ResponseField name="prefix" type="string" default='""'>ข้อความก่อนตัวเลข</ResponseField>
+<ResponseField name="suffix" type="string" default='""'>ข้อความหลังตัวเลข</ResponseField>
+<ResponseField name="display" type="string" default='"value"'>ใน compact card เลือกแสดง `"value"` หรือ `"change"`</ResponseField>
+<ResponseField name="compact" type="boolean" default="false">แสดงเป็น card ขนาดเล็ก และจะถูกบังคับเมื่ออยู่ใน row</ResponseField>
+<ResponseField name="changeMode" type="string" default='"percentage"'>แสดง delta เป็น `"percentage"` หรือ `"absolute"`</ResponseField>
+<ResponseField name="changeBaseline" type="string" default='"previous"'>วัดการเปลี่ยนจากค่า `"previous"` หรือค่า `"initial"`</ResponseField>
+<ResponseField name="numberEasing" type="boolean" default="true">ให้ digit roll แทนการเปลี่ยนค่าแบบทันที</ResponseField>
+
+## ตัวอ้างอิง
+<ResponseField name=".value" type="number">ค่าปัจจุบัน</ResponseField>
+<ResponseField name="Set(value)">ตั้งค่าใหม่</ResponseField>
+<ResponseField name="ResetBaseline(value?)">รีเซ็ต change indicator ให้เริ่มนับใหม่</ResponseField>

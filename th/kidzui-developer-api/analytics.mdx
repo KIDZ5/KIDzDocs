@@ -1,0 +1,45 @@
+---
+title: สถิติ
+description: Query จำนวน execution, unique user, trend รายวัน และ executor breakdown ของ Project
+---
+
+<Warning>`api.kidzui.example` เป็น placeholder จนกว่าจะมี Developer Platform backend จริง</Warning>
+
+## ดูสถิติของโปรเจกต์
+
+```text
+GET /v1/projects/:id/analytics
+```
+
+ตามสเปกคืนจำนวน execution, unique users, daily trend และ executor breakdown และ backend สามารถ cache ข้อมูลเพื่อควบคุม load
+
+### พารามิเตอร์คำค้น
+
+| Param | Default | Values | คำอธิบาย |
+|-------|---------|--------|-------------|
+| `period` | `30d` | `7d`, `30d`, `90d` | ช่วงเวลา |
+
+### ตัวอย่าง
+
+```bash
+curl "https://api.kidzui.example/v1/projects/a1b2c3d4-.../analytics?period=7d" \
+  -H "Authorization: Bearer kdt_..."
+```
+
+### ฟิลด์ในการตอบกลับ
+
+| Field | Type | คำอธิบาย |
+|-------|------|-------------|
+| `executions.total` | number | จำนวน execution ทั้งหมด |
+| `executions.today` | number | Execution วันนี้แบบ UTC |
+| `executions.this_period` | number | Execution ในช่วงเวลาที่เลือก |
+| `unique_users.total` | number | จำนวน unique user hash ทั้งหมด |
+| `unique_users.today` | number | Unique user วันนี้ |
+| `daily_trend` | array | หนึ่ง entry ต่อวัน: `{ day, n, users }` |
+| `executors` | array | รายการ executor ตามจำนวน: `{ name, n }` |
+
+### ข้อผิดพลาด
+
+- **400** — Project ยังไม่ verified หรือ period ไม่ถูกต้อง
+- **403** — Project ไม่มีสิทธิ์ใช้ Analytics ตาม policy
+- **404** — ไม่พบ Project หรือบัญชีไม่มีสิทธิ์เข้าถึง

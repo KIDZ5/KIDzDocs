@@ -1,0 +1,39 @@
+---
+title: ข้อความ
+description: การ์ดสำหรับแสดงหัวข้อ เนื้อหา หรือทั้งสองอย่าง
+icon: type
+tag: พรีวิว
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+import PreviewOnly from '/kidzui-snippets/th-preview-only.mdx'
+<KIDzProjectBanner />
+<PreviewOnly />
+
+Text ใช้แสดงข้อความในหน้า โดยกำหนดหัวข้อ เนื้อหา หรือทั้งสองส่วนได้ การ์ดจะปรับความสูงให้พอดีกับเนื้อหา Text ไม่มีค่าที่ต้องบันทึกและจะไม่ถูกเก็บในระบบบันทึกค่า
+
+```lua
+tab:CreateText({
+    name = "Read this first",
+    text = "Either half can be left out, and the card closes up around what is left.",
+})
+```
+
+## คุณสมบัติ
+<ResponseField name="name" type="string">หัวข้อ (ไม่บังคับ)</ResponseField>
+<ResponseField name="text" type="string">เนื้อหา (ไม่บังคับ)</ResponseField>
+<ResponseField name="icon" type="string | number">ไอคอนทางซ้ายของหัวข้อ (ไม่บังคับ)</ResponseField>
+
+## ตัวอ้างอิง
+<ResponseField name=".name" type="string">หัวข้อปัจจุบัน</ResponseField>
+<ResponseField name=".text" type="string">เนื้อหาปัจจุบัน</ResponseField>
+<ResponseField name="Set(text)">ตั้งค่าเนื้อหา ใช้ `""` เพื่อล้างข้อความ</ResponseField>
+<ResponseField name="SetTitle(title)">ตั้งค่าหัวข้อ ใช้ `""` เพื่อล้างหัวข้อ</ResponseField>
+
+```lua
+local status = tab:CreateText({ name = "Status", text = "Waiting." })
+status:Set("Connected.")
+status:SetTitle("")
+```
+
+<Note>Text ใช้ความกว้างเต็ม สร้างบน tab หรือใน column group ได้ หากสร้างใน row ระบบจะ warning และคืน `nil`</Note>

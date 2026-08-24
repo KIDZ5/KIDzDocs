@@ -1,0 +1,46 @@
+---
+title: เกม
+description: ดูรายชื่อเกมที่มี Script และดึง Script ของแต่ละเกม
+---
+
+<Warning>`api.kidzui.example` เป็น placeholder ของ API contract จนกว่าจะมี backend จริง</Warning>
+
+## รายชื่อเกม
+
+```text
+GET https://api.kidzui.example/v1/games
+```
+
+คืนเกมที่มี Script live อย่างน้อยหนึ่งรายการ โดยสเปกเรียงตาม view 30 วัน
+
+<ParamField query="page" type="integer" default="1" />
+<ParamField query="max" type="integer" default="50">สูงสุด 200</ParamField>
+
+```json
+{
+  "result": {
+    "games": [
+      { "placeId": 2753915549, "name": "Blox Fruits", "image": "https://…", "scriptCount": 64, "views": 182304 }
+    ],
+    "page": 1, "max": 50, "total": 1208, "totalPages": 25, "nextPage": 2
+  }
+}
+```
+
+## ข้อมูลเกม
+
+```text
+GET https://api.kidzui.example/v1/games/{placeId}
+```
+
+<ParamField path="placeId" type="integer" required>Roblox place id</ParamField>
+
+คืน `404` หากไม่มี Script live สำหรับเกมนั้น
+
+## สคริปต์ของเกม
+
+```text
+GET https://api.kidzui.example/v1/games/{placeId}/scripts
+```
+
+รองรับชุด [Filter, Sort และ Pagination](/th/kidz-scripts-api/endpoints/list#query-parameters) เดียวกับ List endpoint และตามสเปกใช้ `sortBy=score` เป็นค่าเริ่มต้น

@@ -1,0 +1,120 @@
+---
+title: "KIDz Scripts API"
+description: "A fast, open, read-only REST API for the KIDz Scripts catalogue of Roblox scripts. Search, browse, and execute scripts straight from your hub or executor."
+---
+
+> **KIDz endpoint placeholder:** `kidzui.example` / `api.kidzui.example` are placeholders. Replace them with your real KIDz/KIDzUI domain before publishing.
+
+
+The KIDz Scripts API gives your script hub, executor, or site direct access to the entire KIDz Scripts catalogue — search, filters, trending, per-game browsing, creator profiles, and a ready-to-run `loadstring` URL on every script.
+
+It's **open**: no key is required to get started. An optional [API key](/kidz-scripts-api/authentication) simply raises your rate limits and page sizes.
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="bolt" href="#quickstart">
+    Your first request in under a minute — no signup.
+  </Card>
+  <Card title="Endpoints" icon="list" href="/kidz-scripts-api/endpoints/list">
+    Fetch, search, trending, games, owners, and more.
+  </Card>
+  <Card title="The Script object" icon="cube" href="/kidz-scripts-api/schema">
+    Every field a script returns, and what it means.
+  </Card>
+  <Card title="Best practices" icon="sparkles" href="/kidz-scripts-api/best-practices">
+    Cache, paginate, and sync the right way.
+  </Card>
+</CardGroup>
+
+## Base URL
+
+```
+https://api.kidzui.example/v1
+```
+
+All endpoints live under `/v1`. The version prefix is part of the contract — we won't make breaking changes within `v1`.
+
+## Quickstart
+
+<Steps>
+  <Step title="Make a request">
+    Hit the search endpoint. No authentication needed.
+
+    ```bash
+    curl "https://api.kidzui.example/v1/scripts/search?q=blox%20fruits&max=3"
+    ```
+  </Step>
+  <Step title="Read the response">
+    Every successful response is wrapped in a `result` object, with pagination in `meta`.
+
+    ```json
+    {
+      "result": {
+        "query": "blox fruits",
+        "scripts": [
+          {
+            "id": "lst_9f2c…",
+            "title": "Blox Fruits Hub",
+            "slug": "blox-fruits-hub",
+            "scriptType": "free",
+            "verified": true,
+            "key": false,
+            "views": 18234,
+            "game": { "placeId": 2753915549, "name": "Blox Fruits", "image": "https://…" },
+            "loadstring": "https://scripts.kidzui.example/Ab3xK9q",
+            "updatedAt": "2026-05-28T11:04:00Z"
+          }
+        ],
+        "page": 1, "max": 3, "total": 41, "totalPages": 14, "nextPage": 2, "nextCursor": "eyJ2Ijo…"
+      },
+      "meta": { "page": 1, "max": 3, "total": 41, "totalPages": 14, "nextPage": 2, "nextCursor": "eyJ2Ijo…" }
+    }
+    ```
+  </Step>
+  <Step title="Run a script">
+    Every script carries a `loadstring` URL — a stable, cached execution endpoint. From an executor:
+
+    ```lua
+    local hit = game:HttpGetAsync("https://api.kidzui.example/v1/scripts/search?q=blox%20fruits&max=1")
+    local script = game:GetService("HttpService"):JSONDecode(hit).result.scripts[1]
+    loadstring(game:HttpGet(script.loadstring))()
+    ```
+  </Step>
+</Steps>
+
+## What you can do
+
+<CardGroup cols={2}>
+  <Card title="Fetch & filter" icon="search" href="/kidz-scripts-api/endpoints/list">
+    Page through the catalogue with filters for game, key-system, verified, free/paid, patched, UI library, and more.
+  </Card>
+  <Card title="Full-text search" icon="type" href="/kidz-scripts-api/endpoints/search">
+    Relevance-ranked search with typo-tolerant matching and synonym handling.
+  </Card>
+  <Card title="Trending" icon="flame" href="/kidz-scripts-api/endpoints/trending">
+    The hottest scripts right now, by a real ranking score.
+  </Card>
+  <Card title="Batch & sync" icon="refresh-cw" href="/kidz-scripts-api/endpoints/batch">
+    Resolve many scripts at once, or pull only what changed with <code>updatedSince</code>.
+  </Card>
+</CardGroup>
+
+## How it compares
+
+KIDz Scripts gives you everything a script-catalogue API should, plus the things hubs actually need:
+
+| Capability | KIDz Scripts |
+| --- | --- |
+| Fetch / search / trending | Yes |
+| Per-script detail + raw source | Yes |
+| **`loadstring` execution URL on every script** | Yes |
+| **Batch resolve** (`POST /scripts/batch`) | Yes |
+| **Incremental sync** (`updatedSince`) | Yes |
+| **Cursor pagination** for stable deep paging | Yes |
+| Per-game + per-creator browsing | Yes |
+| ETag / `304 Not Modified` | Yes |
+| Ranking `score` + community signals | Yes |
+| Official OpenAPI spec | Yes (`/v1/openapi.json` in the API specification) |
+
+<Note>
+The API is read-only. Publishing and managing scripts happens on `kidzui.example`. Owners can mint API keys from their account settings.
+</Note>

@@ -1,0 +1,80 @@
+---
+title: ภาพรวมองค์ประกอบ
+description: สิ่งที่ element ทุกชนิดใช้ร่วมกัน และพฤติกรรมของ handle
+icon: shapes
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzProjectBanner />
+
+Element คือ control ที่อยู่ภายใน tab สร้าง element จาก tab หรือ group แล้วจะได้ handle กลับมาเพื่ออ่านค่าและควบคุมภายหลัง
+
+<Frame>
+  <img src="/kidzui-images/kidzui-gen2/window.png" alt="element ของ KIDzUI Gen2 ภายใน window" />
+</Frame>
+
+```lua
+local toggle = tab:CreateToggle({ name = "Auto Sprint" })
+print(toggle.value)  -- read
+toggle:Set(true)     -- write
+```
+
+## คุณสมบัติที่ใช้ร่วมกัน
+
+Element ทุกชนิดรองรับ property เหล่านี้เพิ่มเติมจาก property เฉพาะของตัวเอง
+
+<ResponseField name="name" type="string">ป้ายชื่อขององค์ประกอบ</ResponseField>
+<ResponseField name="description" type="string">ข้อความช่วยอธิบายใต้ label</ResponseField>
+<ResponseField name="icon" type="string | number">Icon ที่แสดงข้าง label</ResponseField>
+
+## ตัวอ้างอิง ของ element ที่มีค่า
+
+Element ที่มีค่า เช่น toggle, slider, dropdown, input, keybind และ color picker ใช้รูปแบบ handle คล้ายกัน
+
+- อ่านค่าปัจจุบันจาก `.value`
+- เขียนค่าด้วย `Set(value)` ซึ่งจะเรียก callback เพื่อให้การเปลี่ยนมีผลจริง
+- ใช้ `Set(value, true)` เพื่อข้าม callback หากต้องการเปลี่ยนเฉพาะ UI
+- Keybind เป็นข้อยกเว้น: `Set` เรียก `onChanged` ไม่ใช่ callback ตอนกดปุ่ม
+- `.value` ของ Dropdown เป็น table เสมอแม้ใช้โหมด single ดู [Dropdown](/th/kidzui-gen2/elements/dropdowns)
+
+```lua
+local fov = tab:CreateSlider({ name = "FOV", range = { 70, 120 }, value = 90 })
+fov:Set(100)        -- moves the slider and fires the callback
+fov:Set(90, true)   -- moves it silently
+```
+
+## แฟล็ก
+
+Element ที่มีค่าจะบันทึกตัวเองภายใต้ key ที่ derive จากชื่อ หากชื่อถูกแปลภาษา อาจถูกเปลี่ยน หรือมีโอกาสซ้ำกับ element อื่น ให้กำหนด `flag` เอง หากไม่ต้องการบันทึกเลยให้ตั้ง `forgetState = true`
+
+```lua
+tab:CreateToggle({ name = "Auto Sprint", flag = "AutoSprint" })
+```
+
+อ่านหรือเขียน flag ผ่าน `window.Flags`, `window:Get`, และ `window:Set` ดู [การบันทึก](/th/kidzui-gen2/saving)
+
+## การจัดลำดับใหม่
+
+Handle ของ element ทุกตัวสามารถย้ายตำแหน่งภายใน tab ได้
+
+<ResponseField name="MoveTo(index)" />
+<ResponseField name="MoveToTop()" />
+<ResponseField name="MoveToBottom()" />
+<ResponseField name="MoveUp()" />
+<ResponseField name="MoveDown()" />
+
+## รายการ element
+
+<CardGroup cols={2}>
+  <Card title="Button" icon="square-mouse-pointer" href="/th/kidzui-gen2/elements/buttons">เรียก function เมื่อคลิก</Card>
+  <Card title="Toggle" icon="toggle-left" href="/th/kidzui-gen2/elements/toggles">สลับค่า boolean เปิด/ปิด</Card>
+  <Card title="Slider" icon="sliders-horizontal" href="/th/kidzui-gen2/elements/sliders">เลือกตัวเลขในช่วงที่กำหนด</Card>
+  <Card title="Dropdown" icon="chevron-down" href="/th/kidzui-gen2/elements/dropdowns">เลือกหนึ่งตัวเลือกหรือหลายตัวเลือก</Card>
+  <Card title="Input" icon="text-cursor-input" href="/th/kidzui-gen2/elements/inputs">ช่องกรอกข้อความ</Card>
+  <Card title="Keybind" icon="keyboard" href="/th/kidzui-gen2/elements/keybinds">ปุ่มที่ผู้ใช้เปลี่ยน bind ได้</Card>
+  <Card title="Color picker" icon="palette" href="/th/kidzui-gen2/elements/color-pickers">เลือกสีและ alpha</Card>
+  <Card title="Stat" icon="trending-up" href="/th/kidzui-gen2/elements/stats">ตัวเลขแบบ read-only ที่มี animation ตอนค่าเปลี่ยน</Card>
+  <Card title="Text" icon="type" href="/th/kidzui-gen2/elements/text">แสดง title, body หรือทั้งสอง</Card>
+  <Card title="Divider" icon="minus" href="/th/kidzui-gen2/elements/dividers">เส้นแบ่งเนื้อหาหรือพื้นที่ว่าง</Card>
+</CardGroup>

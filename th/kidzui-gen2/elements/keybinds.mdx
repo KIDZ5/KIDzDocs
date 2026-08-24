@@ -1,0 +1,43 @@
+---
+title: คีย์ลัด
+description: ปุ่มคีย์บอร์ดหรือเมาส์ที่ผู้ใช้สามารถ bind ใหม่ได้
+icon: keyboard
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+<KIDzProjectBanner />
+
+Keybind ใช้จับปุ่ม คลิกกล่องแล้วกดคีย์หรือปุ่มเมาส์เพื่อ bind กด Backspace เพื่อล้างค่า และกด Esc เพื่อยกเลิกการบันทึกโดยคง bind เดิมไว้
+
+<Frame><img src="/kidzui-images/kidzui-gen2/fields.png" alt="Keybind ที่ bind กับ LeftShift" /></Frame>
+
+```lua
+tab:CreateKeybind({
+    name = "Sprint",
+    value = Enum.KeyCode.LeftShift,
+    callback = function(key)
+        print("Pressed", key)
+    end,
+})
+```
+
+<Note>Keybind ใช้ความกว้างเต็มและอยู่ระดับ tab ให้สร้างบน tab โดยตรง ไม่ควรสร้างใน group</Note>
+
+## คุณสมบัติ
+<ResponseField name="name" type="string">ป้ายชื่อ</ResponseField>
+<ResponseField name="description" type="string">ข้อความช่วยอธิบาย เป็น optional</ResponseField>
+<ResponseField name="icon" type="string | number">ไอคอน (ไม่บังคับ)</ResponseField>
+<ResponseField name="value" type="EnumItem | string">Bind เริ่มต้น เป็น `KeyCode`, mouse button หรือชื่อของมัน</ResponseField>
+<ResponseField name="hold" type="boolean" default="false">เปิดโหมดกดค้าง</ResponseField>
+<ResponseField name="holdThreshold" type="number" default="0.2">จำนวนวินาทีที่ต้องกดค้างก่อนถือว่า active ใน hold mode</ResponseField>
+<ResponseField name="flag" type="string" default="derived from name">Key สำหรับบันทึกค่า</ResponseField>
+<ResponseField name="forgetState" type="boolean" default="false">ไม่บันทึกค่า</ResponseField>
+<ResponseField name="callback" type="function">พฤติกรรมอธิบายด้านล่าง</ResponseField>
+<ResponseField name="onChanged" type="function">ทำงานพร้อม key ใหม่เมื่อ bind ถูกเปลี่ยน</ResponseField>
+
+## โหมดกดค้าง
+โดยปกติ `callback(key)` ทำงานทุกครั้งที่กด ใน hold mode จะเรียก `callback(true)` เมื่อกดค้างเกิน threshold และเรียก `callback(false)` เมื่อปล่อย ดังนั้นการแตะสั้น ๆ จะถูกละเว้น
+
+## ตัวอ้างอิง
+<ResponseField name=".value" type="EnumItem">Bind ปัจจุบัน</ResponseField>
+<ResponseField name="Set(value, skipChanged?)">ตั้ง bind ใหม่ ส่ง `true` เป็น argument ที่สองเพื่อข้าม `onChanged` หาก key นั้นเป็น menu toggle key ระบบจะปฏิเสธพร้อม warning และคงค่าเดิม</ResponseField>

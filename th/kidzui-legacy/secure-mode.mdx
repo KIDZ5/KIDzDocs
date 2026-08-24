@@ -1,0 +1,99 @@
+---
+title: โหมดปลอดภัย
+description: ลดการอ้าง Roblox asset ที่สามารถสังเกตได้ขณะ runtime ของ KIDzUI Legacy
+tag: "1.74+"
+---
+
+import KIDzUIGen2Banner from '/kidzui-snippets/th-gen2-banner.mdx'
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzUIGen2Banner />
+<KIDzProjectBanner />
+
+## ภาพรวม
+
+ตั้งแต่ Build 1.74 KIDzUI Legacy โหลดภาพภายใน UI ผ่าน external cache แทนการอ้าง Roblox asset ID โดยตรงในบางส่วน
+
+Secure mode ลด reference ที่เหลือเพิ่มเติม:
+
+- **Icons** — ชื่อ Lucide และค่า `rbxassetid://` ที่ส่งเข้า KIDzUI จะไม่ถูกใช้ใน Secure mode
+- **Key system UI** — Prompt ของระบบ Key ใช้ model แยก จึงไม่ถูกโหลดใน Secure mode
+- **Default model ID** — หากยังใช้ model id เริ่มต้น ควรพิจารณาตั้ง [custom asset ID](/th/kidzui-legacy/anti-detection)
+
+## เริ่มต้นใช้งาน
+
+ตั้งค่าก่อนโหลด KIDzUI
+
+```lua
+getgenv().KIDZUI_SECURE = true
+getgenv().KIDZUI_ASSET_ID = 123456789 -- your re-uploaded model
+
+local KIDzUI = loadstring(game:HttpGet("https://github.com/KIDZ5/KIDzUIx2/releases/latest/download/bundled.luau"))()
+```
+
+หากไม่กำหนด `KIDZUI_ASSET_ID` KIDzUI ยังคงทำงานได้ แต่จะใช้ model id เริ่มต้น ดู [ลดการตรวจจับ](/th/kidzui-legacy/anti-detection) สำหรับวิธีใช้สำเนาของคุณเอง
+
+## ไอคอน
+
+ใน Secure mode ชื่อ Lucide และ Roblox image ID จะถูกบล็อกและแสดงว่าง หาก environment รองรับ สามารถใช้ไฟล์ local ที่ได้จาก `getcustomasset()` แทนได้
+
+```lua
+-- Blocked in secure mode:
+Tab:CreateLabel("Hello", "alert-circle")
+Tab:CreateLabel("Hello", 12345678)
+
+-- Local file:
+Tab:CreateLabel("Hello", getcustomasset("my-icons/alert.png"))
+```
+
+พฤติกรรมนี้ใช้กับตำแหน่งที่รับ icon เช่น `CreateWindow`, `CreateTab`, `CreateLabel`, `LabelValue:Set` และ `KIDzUI:Notify`
+
+## ระบบคีย์
+
+Key system UI ต้องใช้ Roblox model เพื่อแสดง prompt และ model นี้จะไม่ถูกโหลดใน Secure mode
+
+- หากผู้ใช้มี key ที่บันทึกจาก session ก่อนหน้า ระบบยังตรวจและใช้งานค่าที่บันทึกไว้ได้ตามปกติ
+- หากไม่มี saved key จะไม่สามารถแสดง key prompt ได้
+
+<Warning>
+  Secure mode ไม่ได้ข้ามระบบ Key หากคุณใช้ `KeySystem = true` ต้องออกแบบ flow ให้ผู้ใช้มี saved key ที่ถูกต้องก่อนใช้โหมดนี้
+</Warning>
+
+## ความต้องการของ environment
+
+การใช้ icon แบบ local ผ่าน `getcustomasset()` ต้องมีฟังก์ชันที่เกี่ยวข้อง เช่น `getcustomasset` และ file APIs (`writefile`, `isfile`, `makefolder`, `isfolder`) หากไม่มี บางไอคอนอาจไม่แสดง
+
+## ตัวอย่าง
+
+```lua
+getgenv().KIDZUI_SECURE = true
+getgenv().KIDZUI_ASSET_ID = 123456789
+
+local KIDzUI = loadstring(game:HttpGet("https://github.com/KIDZ5/KIDzUIx2/releases/latest/download/bundled.luau"))()
+
+local Window = KIDzUI:CreateWindow({
+    Name = "My Script",
+    Icon = getcustomasset("my-icons/icon.png"),
+})
+
+local Tab = Window:CreateTab("Main", getcustomasset("my-icons/tab.png"))
+Tab:CreateLabel("Status", getcustomasset("my-icons/status.png"))
+```
+
+## แฟล็ก
+
+| Flag | Type | คำอธิบาย |
+|---|---|---|
+| `KIDZUI_SECURE` | boolean | เปิด Secure mode |
+| `KIDZUI_ASSET_ID` | number | Asset ID ของ UI model สำเนาที่คุณใช้งาน |
+
+## สรุปพฤติกรรม
+
+| ฟีเจอร์ | โหมดปกติ (1.74+) | โหมดปลอดภัย |
+|---|---|---|
+| รูปภาพ UI ภายใน | แคชภายนอก | แคชภายนอก |
+| Lucide icons | รองรับ | บล็อก |
+| Roblox image ID icons | รองรับ | บล็อก |
+| `getcustomasset()` icons | รองรับ | รองรับ |
+| Key system | Full UI | ใช้ได้เมื่อมี saved key |
+| Default model ID warning | ไม่แสดง | แสดง |

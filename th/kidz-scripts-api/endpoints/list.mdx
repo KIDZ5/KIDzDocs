@@ -1,0 +1,57 @@
+---
+title: ดึงรายการสคริปต์
+description: แสดงรายการและกรองแคตตาล็อกสคริปต์
+---
+
+<Warning>
+  `api.kidzui.example` เป็น placeholder ของ API contract จนกว่าจะมี backend จริง
+</Warning>
+
+Endpoint หลักสำหรับดึงรายการ Script แบบแบ่งหน้า กรอง และเรียงลำดับได้ หากไม่ส่ง parameter จะคืน Script ที่อัปเดตล่าสุดก่อน ซึ่งเหมาะกับ Home feed
+
+```bash
+curl "https://api.kidzui.example/v1/scripts?sortBy=views&order=desc&max=20"
+```
+
+<Tip>
+  สามารถส่ง `q` ที่ endpoint นี้เพื่อเข้าสู่ Search flow ได้ แต่ [Search endpoint](/th/kidz-scripts-api/endpoints/search) จะตั้งค่า default เป็น relevance และเพิ่ม field `matched`
+</Tip>
+
+## พารามิเตอร์คำค้น
+
+<ParamField query="page" type="integer" default="1">หมายเลขหน้า จะถูกข้ามเมื่อใช้ `cursor`</ParamField>
+<ParamField query="max" type="integer" default="20">จำนวนผลลัพธ์ต่อหน้า ตามสเปกสูงสุด 20 แบบ anonymous และ 100 เมื่อใช้ key</ParamField>
+<ParamField query="cursor" type="string">Opaque cursor จาก `meta.nextCursor` สำหรับไล่หน้าข้อมูลจำนวนมากแบบเสถียร</ParamField>
+<ParamField query="sortBy" type="string" default="updatedAt">รองรับ `views`, `likeCount`, `dislikeCount`, `createdAt`, `updatedAt`, `score`, `accuracy`</ParamField>
+<ParamField query="order" type="string" default="desc">`asc` หรือ `desc`</ParamField>
+<ParamField query="mode" type="string">`free` หรือ `paid`</ParamField>
+<ParamField query="key" type="0 | 1">กรองตามการใช้ Key system</ParamField>
+<ParamField query="universal" type="0 | 1">กรอง Script แบบ universal ที่ไม่ผูกกับเกม</ParamField>
+<ParamField query="verified" type="0 | 1">แสดงเฉพาะ Script จาก Creator ที่ verified</ParamField>
+<ParamField query="patched" type="0 | 1">กรองตามสถานะ patched</ParamField>
+<ParamField query="owner" type="string">กรองตาม username ของ Creator</ParamField>
+<ParamField query="placeId" type="integer">กรองตาม Roblox place id</ParamField>
+<ParamField query="game" type="string">กรองตามชื่อเกมแบบ exact โดยไม่สนตัวพิมพ์ใหญ่เล็ก</ParamField>
+<ParamField query="tag" type="string">กรองตาม tag</ParamField>
+<ParamField query="ui" type="string">กรองตาม UI library เช่น `KIDzUI`</ParamField>
+<ParamField query="source" type="string">`direct` หรือ `kidzui`</ParamField>
+<ParamField query="minViews" type="integer">แสดงเฉพาะ Script ที่มี view 30 วันอย่างน้อยตามค่านี้</ParamField>
+<ParamField query="hasThumbnail" type="0 | 1">แสดงเฉพาะ Script ที่มี custom thumbnail</ParamField>
+<ParamField query="exclude" type="string">ตัด Script id ที่ระบุออกจากผลลัพธ์</ParamField>
+<ParamField query="updatedSince" type="string">Unix seconds หรือ ISO 8601 สำหรับดึงเฉพาะ Script ที่อัปเดตหลังเวลานั้น</ParamField>
+<ParamField query="fields" type="string">รายการ field ที่ต้องการคั่นด้วย comma เช่น `id,title,loadstring`</ParamField>
+
+## การตอบกลับ
+
+<ResponseField name="result.scripts" type="Script[]">Array ของ [Script objects](/th/kidz-scripts-api/schema)</ResponseField>
+<ResponseField name="meta" type="object">ข้อมูล Pagination ดู [Pagination](/th/kidz-scripts-api/pagination)</ResponseField>
+
+```json
+{
+  "result": {
+    "scripts": [ { "id": "lst_…", "title": "…", "loadstring": "https://scripts.kidzui.example/…" } ],
+    "page": 1, "max": 20, "count": 20, "total": 412, "totalPages": 21, "nextPage": 2, "nextCursor": "eyJ2…"
+  },
+  "meta": { "page": 1, "max": 20, "count": 20, "total": 412, "totalPages": 21, "nextPage": 2, "nextCursor": "eyJ2…" }
+}
+```

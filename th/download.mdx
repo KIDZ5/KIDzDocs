@@ -1,0 +1,25 @@
+---
+title: ดาวน์โหลด
+description: รวมลิงก์ repository, stable bundle ของ KIDzUI และไฟล์แบรนด์ KIDz สำหรับใช้งานจริง
+---
+ทุกลิงก์ในหน้านี้ชี้ไปยังไฟล์หรือ repository จริง ไม่มีปุ่มดาวน์โหลดที่เป็น placeholder
+
+<CardGroup cols={2}>
+  <Card title="Source ของ KIDzUIx2" icon="github" href="https://github.com/KIDZ5/KIDzUIx2">เปิด repository ปัจจุบันของ KIDzUI บน GitHub</Card>
+  <Card title="Stable bundled.luau" icon="download" href="https://github.com/KIDZ5/KIDzUIx2/releases/latest/download/bundled.luau">ลิงก์ตรงไปยัง bundle เวอร์ชันล่าสุดที่ใช้ในตัวอย่างของเอกสาร</Card>
+  <Card title="Source ของ KIDz Docs" icon="book-open" href="https://github.com/KIDZ5/KIDzDocs">เปิด GitHub repository ที่ใช้กับเว็บเอกสารนี้</Card>
+  <Card title="ไฟล์แบรนด์" icon="image">ไฟล์ PNG ความละเอียดสูงรวมอยู่ในโปรเจกต์นี้ภายใต้โฟลเดอร์ <code>/brand</code></Card>
+</CardGroup>
+
+## ตัวโหลดเวอร์ชันเสถียร
+
+```lua
+local KIDzUI = loadstring(game:HttpGet("https://github.com/KIDZ5/KIDzUIx2/releases/latest/download/bundled.luau"))()
+```
+
+## ไฟล์โลโก้ที่รวมมาให้
+
+- `brand/kidz-icon-master.png` — ไอคอน KIDz แบบมีกรอบแอป
+- `brand/kidz-symbol-master.png` — สัญลักษณ์ K โดยไม่มีกรอบแอป
+- `brand/kidz-icon-64.png` ถึง `brand/kidz-icon-1024.png` — ขนาดพร้อมใช้งานหลายระดับ
+- `brand/favicon.ico` — favicon หลายขนาดที่สร้างจากไอคอนที่เลือก

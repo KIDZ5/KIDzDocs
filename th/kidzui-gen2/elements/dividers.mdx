@@ -1,0 +1,36 @@
+---
+title: ตัวแบ่ง
+description: เส้นแบ่งหน้า สามารถมีคำตรงกลางหรือใช้เป็นพื้นที่ว่างอย่างเดียว
+icon: minus
+tag: พรีวิว
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+import PreviewOnly from '/kidzui-snippets/th-preview-only.mdx'
+<KIDzProjectBanner />
+<PreviewOnly />
+
+Divider ใช้แบ่งหน้าเป็นส่วน ๆ โดยไม่ตั้งชื่อแบบ section สามารถใส่คำไว้ตรงกลางเส้น หรือปิดเส้นแล้วใช้เฉพาะพื้นที่ว่างได้ Divider ไม่มี value และไม่ถูกบันทึก
+
+```lua
+tab:CreateDivider()
+tab:CreateDivider({ text = "or" })
+tab:CreateDivider({ line = false, spacing = 20 })
+```
+
+## คุณสมบัติ
+<ResponseField name="text" type="string" default='""'>คำที่แสดงกลางเส้น เป็น optional</ResponseField>
+<ResponseField name="spacing" type="number" default="12">พื้นที่เหนือและใต้ divider เป็น pixel</ResponseField>
+<ResponseField name="line" type="boolean" default="true">หากเป็น `false` จะไม่วาดเส้นและคงเฉพาะพื้นที่ว่าง</ResponseField>
+
+## ตัวอ้างอิง
+<ResponseField name=".text" type="string">ข้อความปัจจุบัน เป็น `""` หากไม่มีข้อความ</ResponseField>
+<ResponseField name="Set(text)">ตั้งข้อความ หรือส่ง `""` เพื่อล้างและให้เส้นกลับมาต่อกัน ใช้ได้แม้ divider ถูกสร้างโดยไม่มีข้อความ</ResponseField>
+
+```lua
+local divider = tab:CreateDivider()
+divider:Set("advanced")
+divider:Set("")
+```
+
+<Note>Divider ใช้ความกว้างเต็ม สร้างบน tab หรือใน column group ได้ หากสร้างใน row ระบบจะ warning และคืน `nil`</Note>

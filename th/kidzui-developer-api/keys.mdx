@@ -1,0 +1,64 @@
+---
+title: การจัดการคีย์
+description: แสดง key ที่ออกแล้ว Revoke key รายตัว และ Bulk revoke ผ่าน API
+---
+
+<Warning>`api.kidzui.example` เป็น placeholder จนกว่าจะมี Developer Platform backend จริง</Warning>
+
+## แสดงคีย์
+
+```text
+GET /v1/projects/:id/keys
+```
+
+คืนรายการ Key แบบแบ่งหน้า โดยไม่คืน raw key value และแสดงเฉพาะ metadata
+
+### พารามิเตอร์คำค้น
+
+| Param | Default | Max | คำอธิบาย |
+|-------|---------|-----|-------------|
+| `limit` | 50 | 100 | จำนวน Key ต่อหน้า |
+| `offset` | 0 | — | ตำแหน่งเริ่มต้นของการแบ่งหน้า |
+
+```json
+{
+  "keys": [
+    {
+      "id": "k1a2b3c4-...",
+      "user_hash": "a9f2c8...",
+      "tier": "standard",
+      "watermark": "4f8a2b1c9d3e7f06",
+      "issued_at": 1712345678,
+      "expires_at": 1712432078,
+      "max_uses": null,
+      "current_uses": 14,
+      "revoked": 0
+    }
+  ],
+  "total": 1842
+}
+```
+
+## ยกเลิกคีย์หนึ่งรายการ
+
+```text
+POST /v1/projects/:id/keys/revoke
+```
+
+ส่ง `key_id` เพื่อยกเลิก Key ที่ระบุ
+
+```json
+{ "ok": true }
+```
+
+## ยกเลิกคีย์หลายรายการตามลายน้ำ
+
+```text
+POST /v1/projects/:id/keys/revoke-bulk
+```
+
+ใช้ยกเลิก Key ทุกตัวที่มี watermark ตรงกัน ตามสเปก watermark ต้องเป็น hex lowercase 16 ตัวอักษร
+
+```json
+{ "ok": true, "revoked_count": 3 }
+```

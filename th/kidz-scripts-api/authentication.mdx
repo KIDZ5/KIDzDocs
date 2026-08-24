@@ -1,0 +1,66 @@
+---
+title: การยืนยันตัวตน
+description: สเปก KIDz Scripts API รองรับการเรียกแบบไม่ใช้ key และ API key สำหรับเพิ่ม limit
+---
+
+<Warning>
+  API domain ในตัวอย่างยังเป็น placeholder จนกว่าจะมี KIDz Scripts backend จริง โปรดใช้หน้านี้เป็นเอกสารของ authentication contract เท่านั้น
+</Warning>
+
+ตามสเปก KIDz Scripts API สามารถเรียกแบบ anonymous โดยจำกัดตาม IP และสามารถใช้ API key เพื่อเพิ่ม rate limit และ page-size cap
+
+<CardGroup cols={2}>
+  <Card title="Anonymous" icon="user">ไม่ใช้ key จำกัดตาม IP และ `max` ต่อหน้าอยู่ที่ 20 ตามสเปก เหมาะสำหรับทดลองหรือ traffic ต่ำ</Card>
+  <Card title="With a key" icon="key">เพิ่ม limit ต่อนาทีและต่อวัน และรองรับ `max` สูงสุด 100 เหมาะกับ Hub หรือ production traffic เมื่อ backend เปิดใช้งาน</Card>
+</CardGroup>
+
+## รูปแบบการสร้าง Key
+
+เมื่อมี backend จริง flow ที่เอกสารเดิมกำหนดไว้คือ:
+
+1. Sign in ด้วยบัญชีที่ยืนยันอีเมลแล้ว
+2. เปิดส่วน **API keys** และสร้าง key พร้อมชื่อที่จำง่าย
+3. คัดลอก key ตอนสร้าง เพราะระบบควรเก็บเฉพาะ hash และไม่แสดง raw key ซ้ำ
+
+## ใช้ Key
+
+ส่ง key เป็น Bearer token ใน `Authorization` header
+
+<CodeGroup>
+```bash cURL
+curl "https://api.kidzui.example/v1/scripts?max=100" \
+  -H "Authorization: Bearer rk_live_xxxxxxxxxxxxxxxx"
+```
+
+```js JavaScript
+const res = await fetch("https://api.kidzui.example/v1/scripts?max=100", {
+  headers: { Authorization: "Bearer rk_live_xxxxxxxxxxxxxxxx" },
+});
+```
+
+```lua Luau
+local r = request({
+  Url = "https://api.kidzui.example/v1/scripts?max=100",
+  Method = "GET",
+  Headers = { Authorization = "Bearer rk_live_xxxxxxxxxxxxxxxx" },
+})
+```
+</CodeGroup>
+
+<Warning>
+  จัดการ API key เหมือนรหัสผ่าน ห้ามใส่ key ลงใน client-side JavaScript ที่ผู้ใช้อ่านได้ หรือ commit ลง public repository หาก key รั่วควร revoke และสร้างใหม่ทันที
+</Warning>
+
+## การเก็บ Key ตามสเปก
+
+Backend ควรเก็บเฉพาะ SHA-256 hash ของ key ไม่เก็บ raw value ทำให้ไม่สามารถกู้ key เดิมกลับมาแสดงได้ ผู้ใช้จึงต้องเก็บ key ที่ได้รับตอนสร้าง และ rotate เมื่อไม่แน่ใจว่าปลอดภัย
+
+## ระดับการใช้งาน
+
+| Tier | วิธีใช้งาน | Page-size cap (`max`) |
+| --- | --- | --- |
+| **Anonymous** | เรียก API โดยไม่ใส่ key | 20 |
+| **Free key** | สร้าง key จากระบบบัญชีเมื่อ backend พร้อม | 100 |
+| **Partner** | จัดสิทธิ์สำหรับ high-volume access | 100 |
+
+ดู [Rate limits](/th/kidz-scripts-api/rate-limits) สำหรับ budget ตามสเปก

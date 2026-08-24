@@ -1,0 +1,88 @@
+---
+title: ข้อจำกัดการเรียกใช้งาน
+description: Budget ต่อนาทีและต่อวัน Header ที่ API คืนค่า และวิธีรับมือ 429 อย่างเหมาะสม
+---
+
+<Note>
+  ค่าด้านล่างเป็นส่วนหนึ่งของ API spec เดิม และจะมีผลเมื่อมี KIDz Scripts backend จริง
+</Note>
+
+ทุก request ถูกจำกัดอัตราเพื่อให้ API ทำงานเร็วและยุติธรรม หากส่ง API key ระบบจะนับตาม key มิฉะนั้นจะนับตาม IP address
+
+## โควตาการใช้งาน
+
+มีสองช่วงหลัก คือ burst limit ต่อนาทีและ quota ต่อวัน ส่วน Search และ Raw source มี limit ต่อนาทีแยกเพราะใช้ทรัพยากรมากกว่า
+
+| | ไม่ระบุตัวตน | คีย์ฟรี | พาร์ทเนอร์ |
+| --- | --- | --- | --- |
+| คำขอ / นาที | 120 | 600 | 3,000 |
+| คำขอ / วัน | 10,000 | 200,000 | 5,000,000 |
+| การค้นหา / นาที | 30 | 120 | 600 |
+| ซอร์สโค้ดดิบ / นาที | 30 | 120 | 600 |
+| `max` สูงสุด (ขนาดหน้า) | 20 | 100 | 100 |
+
+<Tip>
+  วิธีลดการใช้ quota ที่มีประสิทธิภาพที่สุดคือ [Caching](/th/kidz-scripts-api/best-practices#cache-everything) Response ควรใช้ `ETag` และ edge cache เพื่อลด request ที่ต้องถึง origin
+</Tip>
+
+## ส่วนหัว HTTP
+
+Response ตามสเปกมีข้อมูลสถานะของ window ต่อนาที
+
+```http
+X-RateLimit-Limit: 120
+X-RateLimit-Remaining: 117
+X-RateLimit-Reset: 60
+X-RateLimit-Tier: anon
+```
+
+| Header | ความหมาย |
+| --- | --- |
+| `X-RateLimit-Limit` | จำนวน request ที่อนุญาตใน window ปัจจุบัน |
+| `X-RateLimit-Remaining` | จำนวน request ที่ยังเหลือ |
+| `X-RateLimit-Reset` | จำนวนวินาทีก่อน reset window |
+| `X-RateLimit-Tier` | `anon`, `free` หรือ `partner` |
+
+## รับมือ 429
+
+เมื่อเกิน limit API จะคืน `429` พร้อม `Retry-After` และ error envelope
+
+```json
+{
+  "error": {
+    "code": "rate_limited",
+    "message": "Rate limit exceeded. Slow down or use an API key for higher limits."
+  }
+}
+```
+
+ควรรอตามเวลาที่ระบุแล้วค่อย retry
+
+<CodeGroup>
+```js JavaScript
+async function call(url, opts) {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const res = await fetch(url, opts);
+    if (res.status !== 429) return res;
+    const wait = Number(res.headers.get("retry-after") ?? 2) * 1000;
+    await new Promise((r) => setTimeout(r, wait));
+  }
+  throw new Error("rate limited after retries");
+}
+```
+
+```lua Luau
+local function call(url)
+  for _ = 1, 5 do
+    local ok, body = pcall(game.HttpGet, game, url)
+    if ok then return body end
+    task.wait(2)
+  end
+  error("rate limited after retries")
+end
+```
+</CodeGroup>
+
+<Warning>
+  อย่า retry `429` แบบ loop ถี่ ๆ ควรเคารพ `Retry-After` และใช้ backoff เพื่อป้องกันการสร้าง load เพิ่มโดยไม่จำเป็น
+</Warning>

@@ -1,0 +1,56 @@
+---
+title: Error Handling
+description: Standard JSON error format, common HTTP status codes, and example error responses from the API.
+---
+
+> **KIDz endpoint placeholder:** `kidzui.example` / `api.kidzui.example` are placeholders. Replace them with your real KIDz/KIDzUI domain before publishing.
+
+<Note>
+  `api.kidzui.example` is a documentation placeholder. Replace it with your real KIDz API endpoint before publishing these Developer Platform examples.
+</Note>
+
+## Error format
+
+All errors return JSON with an `error` field:
+
+```json
+{ "error": "Description of what went wrong" }
+```
+
+## Status codes
+
+| Code | Meaning | When |
+|------|---------|------|
+| **400** | Bad Request | Missing required field, invalid format, bad JSON |
+| **401** | Unauthorized | Missing or invalid API token |
+| **403** | Forbidden | Wrong plan, not the project owner, feature disabled |
+| **404** | Not Found | Project, key, version, or webhook doesn't exist |
+| **429** | Too Many Requests | Rate limit exceeded |
+| **500** | Server Error | Something broke on our end |
+
+## Examples
+
+**Bad request** — missing a required field:
+
+```bash
+curl -X POST https://api.kidzui.example/v1/projects/abc123/keys/revoke \
+  -H "Authorization: Bearer kdt_..." \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+```json
+{ "error": "key_id is required" }
+```
+
+**Not found** — project doesn't exist or you don't own it:
+
+```json
+{ "error": "Project not found" }
+```
+
+**Rate limited:**
+
+```json
+{ "error": "Rate limit exceeded. Maximum 100 requests per minute." }
+```

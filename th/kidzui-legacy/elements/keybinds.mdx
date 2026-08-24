@@ -1,0 +1,33 @@
+---
+title: คีย์ลัด
+description: วิธีสร้าง Keybind และเปลี่ยนปุ่มที่กำหนดใน KIDzUI Legacy
+---
+
+import KIDzUIGen2Banner from '/kidzui-snippets/th-gen2-banner.mdx'
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzUIGen2Banner />
+<KIDzProjectBanner />
+
+## สร้าง Keybind
+
+```lua
+local Keybind = Tab:CreateKeybind({
+   Name = "Keybind Example",
+   CurrentKeybind = "Q",
+   HoldToInteract = false,
+   Flag = "Keybind1",
+   Callback = function(Keybind)
+   -- The function that takes place when the keybind is pressed
+   -- Keybind is a boolean when HoldToInteract is true
+   end,
+})
+```
+
+`CurrentKeybind` คือปุ่มเริ่มต้น `HoldToInteract` กำหนดว่าต้องกดค้างหรือไม่ และ `Flag` ใช้ระบุค่าใน configuration ควรใช้ Flag ไม่ซ้ำกันเมื่อเปิดระบบบันทึก
+
+### อัปเดต Keybind
+
+```lua
+Keybind:Set("RightCtrl") -- Keybind (string)
+```

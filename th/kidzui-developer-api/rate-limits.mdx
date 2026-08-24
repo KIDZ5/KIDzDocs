@@ -1,0 +1,31 @@
+---
+title: ข้อจำกัดการเรียกใช้งาน
+description: Rate limit ของ Developer Platform API และวิธีจัดการ Response 429
+---
+
+## ขีดจำกัด
+
+ตามสเปกกำหนด **100 requests ต่อนาที** ต่อ API token โดยใช้ rolling window
+
+## ส่วนหัว HTTP
+
+| Header | คำอธิบาย |
+|--------|------------|
+| `X-RateLimit-Limit` | จำนวน request สูงสุดต่อ window |
+| `X-RateLimit-Remaining` | จำนวน request ที่เหลือใน window ปัจจุบัน |
+
+## เมื่อเกินขีดจำกัด
+
+ระบบคืน **429 Too Many Requests** พร้อม `Retry-After`
+
+```json
+{ "error": "Rate limit exceeded. Maximum 100 requests per minute." }
+```
+
+ควรรอตามจำนวนวินาทีใน `Retry-After` ก่อน retry
+
+## คำแนะนำ
+
+- Cache response เมื่อทำได้ โดยเฉพาะ Analytics
+- ใช้ Bulk operation แทนการส่ง request แยกหลายครั้ง
+- หาก Poll การเปลี่ยนแปลง ควรใช้ช่วงเวลาที่เหมาะสมแทน loop ถี่ ๆ

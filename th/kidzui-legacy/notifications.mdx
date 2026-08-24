@@ -1,0 +1,49 @@
+---
+title: การแจ้งเตือน
+description: วิธีส่ง Notification ให้ผู้ใช้ใน KIDzUI Legacy
+---
+
+import KIDzUIGen2Banner from '/kidzui-snippets/th-gen2-banner.mdx'
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzUIGen2Banner />
+<KIDzProjectBanner />
+
+## ส่งการแจ้งเตือน
+
+```lua
+KIDzUI:Notify({
+   Title = "Notification Title",
+   Content = "Notification Content",
+   Duration = 6.5,
+   Image = 4483362458,
+})
+```
+
+### รองรับไอคอน Lucide
+
+สามารถใช้ชื่อ [Lucide icon](https://lucide.dev/icons/) แทน Roblox image ID ได้
+
+```lua
+KIDzUI:Notify({
+   Title = "Notification Title",
+   Content = "Notification Content",
+   Duration = 6.5,
+   Image = "rewind",
+})
+```
+
+<Note>
+  Lucide บางไอคอนไม่ได้รองรับทั้งหมด ดูรายการที่รองรับจาก [lucide-roblox](https://github.com/latte-soft/lucide-roblox/tree/master/icons/compiled/48px) เครดิตให้ [Lucide](https://lucide.dev/) และ [Latte Softworks](https://github.com/latte-soft/)
+</Note>
+
+<Warning>
+  Lucide icon และ Roblox image ID เป็น asset reference ที่ระบบของเกมสามารถสังเกตได้ หากต้องการหลีกเลี่ยงการอ้าง remote asset ให้ใช้ไฟล์ local ผ่าน `getcustomasset()` และอ่านรายละเอียดที่ [Secure Mode](/th/kidzui-legacy/secure-mode)
+</Warning>
+
+### ตัวเลือก
+
+<ResponseField name="Title" type="string" required>หัวข้อของ Notification</ResponseField>
+<ResponseField name="Content" type="string" required>ข้อความเนื้อหา</ResponseField>
+<ResponseField name="Duration" type="number">ระยะเวลาที่ Notification แสดง หน่วยวินาที</ResponseField>
+<ResponseField name="Image" type="number | string">ไอคอนของ Notification ใช้ Roblox image ID แบบตัวเลขหรือชื่อ Lucide icon แบบ string</ResponseField>

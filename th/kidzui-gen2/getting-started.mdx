@@ -1,0 +1,84 @@
+---
+title: เริ่มต้นใช้งาน
+description: โหลด KIDzUI Gen2 และสร้าง window แรกของคุณภายในไม่กี่บรรทัด
+icon: rocket
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzProjectBanner />
+
+## โหลดไลบรารี
+
+เพิ่มบรรทัดนี้ไว้ด้านบนของสคริปต์เพื่อโหลด KIDzUI Gen2 รุ่น stable
+
+```lua
+local KIDzUI = loadstring(game:HttpGet("https://github.com/KIDZ5/KIDzUIx2/releases/latest/download/bundled.luau"))()
+```
+
+Stable คือ release ที่ควรใช้ในสคริปต์ที่แจกให้ผู้ใช้ หากต้องการทดสอบ source ที่ยังไม่ออก release ให้ build preview จาก repository โดยตรงแทนการใช้ URL preview ที่ไม่มีอยู่จริง ดู [Preview](/th/kidzui-gen2/preview)
+
+## สร้าง window
+
+Window คือจุดเริ่มต้นของ UI สร้าง window หนึ่งตัว เพิ่ม tab แล้วใส่ element ที่ต้องการ
+
+```lua
+local window = KIDzUI:CreateWindow({
+    name = "Example Hub",
+    subtitle = "KIDzUI Gen2",
+})
+
+local tab = window:CreateTab({ name = "Home", icon = 93364949241311 })
+
+tab:CreateButton({
+    name = "Say hello",
+    callback = function()
+        window:Notify({ title = "Hello", content = "Your first element works." })
+    end,
+})
+
+tab:CreateToggle({
+    name = "Auto Sprint",
+    callback = function(value)
+        print("Auto Sprint:", value)
+    end,
+})
+```
+
+Tab ที่มองเห็นตัวแรกจะเปิดให้อัตโนมัติ ไม่ต้องเขียนโค้ดเชื่อมเพิ่ม
+
+## เปิดการบันทึกค่า
+
+ส่ง `configuration` table ให้ window แล้วค่าของ element จะถูกจดจำข้าม session แต่ละค่าจะโหลดกลับด้วยชนิดข้อมูลเดิม
+
+```lua
+local window = KIDzUI:CreateWindow({
+    name = "Example Hub",
+    configuration = {
+        autoSave = true,
+        autoLoad = true,
+        fileName = "ExampleHub",
+    },
+})
+```
+
+<Card title="การบันทึกทำงานอย่างไร" icon="save" href="/th/kidzui-gen2/saving">
+  Flags, หลาย configuration และการอ่านค่ากลับออกมา
+</Card>
+
+## ขั้นตอนถัดไป
+
+<CardGroup cols={2}>
+  <Card title="หน้าต่าง" icon="app-window" href="/th/kidzui-gen2/windows">
+    Title, tag, theme และ method ของ window ทั้งหมด
+  </Card>
+  <Card title="แท็บและกลุ่ม" icon="layout-grid" href="/th/kidzui-gen2/tabs">
+    จัด tab เป็น section, column และ grid
+  </Card>
+  <Card title="องค์ประกอบ" icon="square-mouse-pointer" href="/th/kidzui-gen2/elements/overview">
+    Control ทุกชนิดที่วางใน tab ได้
+  </Card>
+  <Card title="โหมดปลอดภัย" icon="shield-check" href="/th/kidzui-gen2/secure-mode">
+    เตรียม build สำหรับ release โดยลดสิ่งที่ใช้ fingerprint ได้
+  </Card>
+</CardGroup>

@@ -1,0 +1,109 @@
+---
+title: KIDz Scripts API
+description: REST API แบบอ่านอย่างเดียวสำหรับแคตตาล็อกสคริปต์ KIDz Scripts รองรับการค้นหา การกรอง และการดึงข้อมูลสำหรับ Hub หรือเครื่องมือของคุณ
+---
+
+<Warning>
+  ตอนนี้ docs repository ยังไม่มี public API domain ที่ตรวจสอบแล้ว ตัวอย่าง endpoint ที่ใช้ `api.kidzui.example` และ `scripts.kidzui.example` เป็น **รูปแบบสเปก** ไม่ใช่บริการที่เปิดใช้งานจริง อย่านำ URL เหล่านี้ไปใช้ production จนกว่าคุณจะกำหนด backend จริง
+</Warning>
+
+KIDz Scripts API ออกแบบมาให้ Script Hub, Executor หรือเว็บไซต์เข้าถึงแคตตาล็อก KIDz Scripts ได้โดยตรง เช่น Search, Filter, Trending, รายการตามเกม, Creator profile และ URL สำหรับโหลดสคริปต์
+
+API ถูกออกแบบให้เริ่มใช้งานแบบไม่ต้องมี key ส่วน API key เป็นตัวเลือกสำหรับเพิ่ม rate limit และ page size เมื่อ backend จริงเปิดใช้งาน
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="bolt" href="#quickstart">ดูโครงสร้าง request แรกและรูปแบบ response</Card>
+  <Card title="Endpoints" icon="list" href="/th/kidz-scripts-api/endpoints/list">ดู Fetch, Search, Trending, Games, Owners และ endpoint อื่น</Card>
+  <Card title="Script object" icon="cube" href="/th/kidz-scripts-api/schema">ดู field ทั้งหมดที่ Script object สามารถคืนค่า</Card>
+  <Card title="แนวทางที่แนะนำ" icon="sparkles" href="/th/kidz-scripts-api/best-practices">การ Cache, Pagination และ Sync อย่างเหมาะสม</Card>
+</CardGroup>
+
+## URL หลัก
+
+ตัวอย่างในเอกสารใช้รูปแบบต่อไปนี้เพื่อแสดงสเปกของ API:
+
+```text
+https://api.kidzui.example/v1
+```
+
+Endpoint ทั้งหมดอยู่ใต้ `/v1` โดย version prefix เป็นส่วนหนึ่งของสัญญา API
+
+## เริ่มต้นอย่างรวดเร็ว
+
+<Steps>
+  <Step title="ส่ง Request">
+    ตัวอย่าง Search request แบบไม่ใช้ Authentication
+
+    ```bash
+    curl "https://api.kidzui.example/v1/scripts/search?q=blox%20fruits&max=3"
+    ```
+  </Step>
+  <Step title="อ่าน Response">
+    Response ที่สำเร็จใช้ `result` เป็น object หลัก และข้อมูล pagination อยู่ใน `meta`
+
+    ```json
+    {
+      "result": {
+        "query": "blox fruits",
+        "scripts": [
+          {
+            "id": "lst_9f2c…",
+            "title": "Blox Fruits Hub",
+            "slug": "blox-fruits-hub",
+            "scriptType": "free",
+            "verified": true,
+            "key": false,
+            "views": 18234,
+            "game": { "placeId": 2753915549, "name": "Blox Fruits", "image": "https://…" },
+            "loadstring": "https://scripts.kidzui.example/Ab3xK9q",
+            "updatedAt": "2026-05-28T11:04:00Z"
+          }
+        ],
+        "page": 1,
+        "max": 3,
+        "total": 41,
+        "totalPages": 14,
+        "nextPage": 2,
+        "nextCursor": "eyJ2Ijo…"
+      },
+      "meta": { "page": 1, "max": 3, "total": 41, "totalPages": 14, "nextPage": 2, "nextCursor": "eyJ2Ijo…" }
+    }
+    ```
+  </Step>
+  <Step title="โหลดสคริปต์">
+    สเปกของ Script object มี `loadstring` URL สำหรับ execution endpoint เมื่อ backend ให้บริการจริง
+
+    ```lua
+    local hit = game:HttpGetAsync("https://api.kidzui.example/v1/scripts/search?q=blox%20fruits&max=1")
+    local script = game:GetService("HttpService"):JSONDecode(hit).result.scripts[1]
+    loadstring(game:HttpGet(script.loadstring))()
+    ```
+  </Step>
+</Steps>
+
+## สิ่งที่ API ออกแบบให้ทำได้
+
+<CardGroup cols={2}>
+  <Card title="Fetch และ Filter" icon="search" href="/th/kidz-scripts-api/endpoints/list">แบ่งหน้าของแคตตาล็อก พร้อม filter ตามเกม ระบบ key สถานะ verified ชนิด free/paid และข้อมูลอื่น</Card>
+  <Card title="Full-text search" icon="type" href="/th/kidz-scripts-api/endpoints/search">ค้นหาตาม relevance พร้อมรองรับการจับคู่ที่ยืดหยุ่น</Card>
+  <Card title="Trending" icon="flame" href="/th/kidz-scripts-api/endpoints/trending">เรียงสคริปต์ที่กำลังได้รับความสนใจด้วย ranking score</Card>
+  <Card title="Batch และ Sync" icon="refresh-cw" href="/th/kidz-scripts-api/endpoints/batch">ดึงหลาย Script พร้อมกัน หรือ sync เฉพาะข้อมูลที่เปลี่ยนผ่าน `updatedSince`</Card>
+</CardGroup>
+
+## ความสามารถตามสเปก
+
+| ความสามารถ | KIDz Scripts API spec |
+| --- | --- |
+| Fetch / Search / Trending | รองรับ |
+| รายละเอียด Script และ raw source | รองรับตามเงื่อนไข |
+| `loadstring` URL ต่อ Script | รองรับในสเปก |
+| Batch resolve (`POST /scripts/batch`) | รองรับ |
+| Incremental sync (`updatedSince`) | รองรับ |
+| Cursor pagination | รองรับ |
+| Browse ตามเกมและ Creator | รองรับ |
+| ETag / `304 Not Modified` | รองรับในสเปก |
+| Ranking score และ community signals | รองรับ |
+
+<Note>
+  เอกสารส่วนนี้อธิบาย API contract ที่มาจากโปรเจกต์เดิม แต่ยังไม่มี public KIDz backend URL ที่ตรวจสอบแล้วใน repository นี้ จึงไม่มีปุ่มภายนอกที่ชี้ไปโดเมนปลอม
+</Note>

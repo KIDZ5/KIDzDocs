@@ -1,0 +1,38 @@
+---
+title: การยืนยันตัวตน
+description: วิธี Authentication สำหรับ Developer Platform API ตามสเปก
+---
+
+<Warning>`api.kidzui.example` เป็น placeholder จนกว่าจะมี Developer Platform backend จริง</Warning>
+
+## โทเคน API
+
+ทุก request ตามสเปกต้องมี `Authorization` header แบบ Bearer token
+
+```bash
+curl https://api.kidzui.example/v1/projects \
+  -H "Authorization: Bearer kdt_a1b2c3d4e5f6..."
+```
+
+Token ใช้ prefix `kdt_` ตามรูปแบบเดิมของโปรเจกต์
+
+## การสร้าง Token
+
+เมื่อมี Dashboard จริง flow ที่เอกสารกำหนดไว้คือ:
+
+1. เปิดหน้า Settings ของบัญชี
+2. ไปส่วน **API Tokens**
+3. กำหนดชื่อแล้วเลือก **Create token**
+4. คัดลอก token ทันที เพราะ raw token ควรแสดงเพียงครั้งเดียว
+
+Token หนึ่งตัวมีสิทธิ์เข้าถึง Project ที่บัญชีเป็นเจ้าของตาม policy ของ backend
+
+## ข้อผิดพลาด
+
+**401 Unauthorized** — ไม่ส่ง token หรือ token ไม่ถูกต้อง
+
+```json
+{ "error": "Unauthorized. Use Authorization: Bearer kdt_xxxxx" }
+```
+
+**403 Forbidden** — token ถูกต้องแต่บัญชีไม่มีสิทธิ์ใช้ endpoint หรือ feature นั้น

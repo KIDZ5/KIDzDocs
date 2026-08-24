@@ -1,0 +1,55 @@
+---
+title: การแจ้งเตือนและข้อความแบบ Toast
+description: สองวิธีสำหรับแจ้งผู้เล่นว่ามีเหตุการณ์เกิดขึ้น
+icon: bell
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzProjectBanner />
+
+## การแจ้งเตือน
+
+`window:Notify(props)` แสดง card ที่มุมขวาล่างของหน้าจอ เมื่อเอาเมาส์วางจะหยุด timer ชั่วคราว และคลิกเพื่อปิดได้
+
+แสดงการแจ้งเตือนได้พร้อมกันสูงสุดหกรายการ หากมีมากกว่านั้น รายการที่เก่าสุดจะถูกปิดก่อนเพื่อเปิดพื้นที่ให้รายการใหม่
+
+```lua
+window:Notify({
+    title = "Auto-saved",
+    content = "Your configuration was saved.",
+    duration = 5,
+})
+```
+
+<ResponseField name="title" type="string">ข้อความบรรทัดแรก</ResponseField>
+<ResponseField name="content" type="string">เนื้อหาหลัก รองรับการตัดบรรทัด</ResponseField>
+<ResponseField name="icon" type="string | number">ไอคอนของการแจ้งเตือน</ResponseField>
+<ResponseField name="duration" type="number" default="automatic">
+  ระยะเวลาที่แสดงบนหน้าจอเป็นวินาที หากไม่กำหนดจะคำนวณตามความยาวข้อความ ระหว่าง 3 ถึง 9 วินาที
+</ResponseField>
+
+## ข้อความแบบ Toast
+
+`window:Toast(props)` แสดง pill จากกึ่งกลางด้านบน หรือเลื่อนขึ้นจากกึ่งกลางด้านล่าง โดยรายการใหม่จะอยู่ด้านบน เหมาะกับข้อความยืนยันสั้น ๆ ที่ไม่ต้องการรบกวนผู้ใช้มาก
+
+```lua
+window:Toast({ title = "Saved", icon = 125823673784681 })
+
+window:Toast({
+    title = "Nova",
+    subtitle = "joined the server",
+    avatar = 1,
+})
+```
+
+<ResponseField name="title" type="string">ข้อความหลัก</ResponseField>
+<ResponseField name="subtitle" type="string">ข้อความบรรทัดที่สอง</ResponseField>
+<ResponseField name="subtitleAbove" type="boolean">ให้ subtitle อยู่เหนือ title</ResponseField>
+<ResponseField name="icon" type="string | number">Icon</ResponseField>
+<ResponseField name="avatar" type="number">User ID ที่ใช้แสดงรูปโปรไฟล์</ResponseField>
+<ResponseField name="minWidth" type="number">กำหนดความกว้างขั้นต่ำ โดยความกว้างสูงสุดของ pill คือ 320</ResponseField>
+<ResponseField name="duration" type="number" default="automatic">ระยะเวลาที่แสดงเป็นวินาที ค่าอัตโนมัติอยู่ระหว่าง 3 ถึง 9 วินาทีตามความยาวข้อความ</ResponseField>
+<ResponseField name="position" type='"Top" | "Bottom"' default="Top">
+  ตำแหน่งที่ Toast แสดง `"Top"` เลื่อนลงจากด้านบน ส่วน `"Bottom"` เลื่อนขึ้นจากด้านล่าง
+</ResponseField>

@@ -1,0 +1,40 @@
+---
+title: ตัวเลือกสี
+description: เลือกสีและกำหนด alpha ได้หากต้องการ
+icon: palette
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+<KIDzProjectBanner />
+
+Color picker ใช้เลือกสีและ alpha สามารถลากในแผนที่สีและ bar หรือพิมพ์ค่าใน field ได้
+
+<Frame><img src="/kidzui-images/kidzui-gen2/colorpicker.png" alt="Color picker พร้อมแผนที่สี hue และ alpha bar" /></Frame>
+
+```lua
+tab:CreateColorPicker({
+    name = "Highlight",
+    color = Color3.fromRGB(96, 205, 255),
+    callback = function(color, alpha)
+        print(color, alpha)
+    end,
+})
+```
+
+<Note>Color picker ใช้ความกว้างเต็มและอยู่ระดับ tab ให้สร้างบน tab โดยตรง ไม่ควรสร้างใน group</Note>
+
+## คุณสมบัติ
+<ResponseField name="name" type="string">ป้ายชื่อ</ResponseField>
+<ResponseField name="description" type="string">ข้อความช่วยอธิบาย เป็น optional</ResponseField>
+<ResponseField name="icon" type="string | number">ไอคอน (ไม่บังคับ)</ResponseField>
+<ResponseField name="color" type="Color3 | string" default="white">สีเริ่มต้น และรับค่า hex string ได้</ResponseField>
+<ResponseField name="alpha" type="number" default="1">ค่า alpha เริ่มต้น ช่วง 0 ถึง 1</ResponseField>
+<ResponseField name="flag" type="string" default="derived from name">Key สำหรับบันทึก โดยทั้งสีและ alpha จะถูกเก็บ</ResponseField>
+<ResponseField name="forgetState" type="boolean" default="false">ไม่บันทึกค่า</ResponseField>
+<ResponseField name="callback" type="function">ทำงานด้วย `(color, alpha)` ทุกครั้งที่ค่าเปลี่ยน</ResponseField>
+
+## ตัวอ้างอิง
+<ResponseField name=".value" type="Color3">สีปัจจุบัน</ResponseField>
+<ResponseField name=".alpha" type="number">alpha ปัจจุบัน</ResponseField>
+<ResponseField name="Set(color, skipCallback?)">ตั้งค่าสี</ResponseField>
+<ResponseField name="SetAlpha(alpha, skipCallback?)">ตั้งค่า alpha</ResponseField>

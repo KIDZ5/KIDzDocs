@@ -1,0 +1,66 @@
+---
+title: ลดการตรวจจับ
+description: วิธีใช้ Asset ID ของคุณเองเพื่อลดการพึ่งพา Asset ID เริ่มต้นของ KIDzUI Legacy
+---
+
+import KIDzUIGen2Banner from '/kidzui-snippets/th-gen2-banner.mdx'
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzUIGen2Banner />
+<KIDzProjectBanner />
+
+## KIDzUI Legacy โหลดส่วนติดต่อผู้ใช้อย่างไร
+
+KIDzUI Legacy โหลด UI ผ่าน `game:GetObjects` โดยใช้ Asset ID ของ model หาก environment หรือระบบตรวจสอบรู้จัก ID เริ่มต้น ก็สามารถระบุได้ว่ามีการอ้าง asset นั้นอยู่
+
+แนวทางใน Legacy คืออัปโหลด UI model ไปยังบัญชีของคุณเอง แล้วกำหนดให้ KIDzUI ใช้ Asset ID ของสำเนานั้นแทนค่าเริ่มต้น
+
+<Note>
+  วิธีนี้เปลี่ยนเพียง model asset ที่ใช้อ้างอิง ไม่ได้เปลี่ยนพฤติกรรมอื่นของไลบรารี หากต้องการลด remote asset reference เพิ่มเติมให้อ่าน [Secure Mode](/th/kidzui-legacy/secure-mode)
+</Note>
+
+## อัปโหลดโมเดล UI ใหม่
+
+<Steps>
+  <Step title="นำ KIDzUI model เข้า Roblox Studio">
+    เปิด Roblox Studio แล้วใส่ model ที่ตรงกับเวอร์ชันของ KIDzUI Legacy ที่คุณใช้งาน
+  </Step>
+  <Step title="บันทึกเป็น model ของบัญชีคุณ">
+    คลิกขวาที่ model ใน Explorer แล้วใช้ **Save to Roblox** เพื่ออัปโหลดเป็น model ใหม่
+  </Step>
+  <Step title="ตรวจสอบสิทธิ์การเข้าถึง">
+    ตั้งค่า asset ให้ environment ที่รันสคริปต์สามารถโหลดผ่าน `GetObjects` ได้
+  </Step>
+  <Step title="คัดลอก Asset ID ใหม่">
+    นำ ID จาก asset URL หรือ Asset Manager มาใช้ในสคริปต์
+  </Step>
+</Steps>
+
+## กำหนด Asset ID ของคุณ
+
+ตั้งค่าก่อนโหลด KIDzUI
+
+```lua
+getgenv().KIDZUI_ASSET_ID = 123456789 -- your asset ID here
+```
+
+หากไม่กำหนด KIDzUI Legacy จะใช้ Asset ID เริ่มต้นของเวอร์ชันนั้น
+
+## ตัวอย่าง
+
+```lua
+getgenv().KIDZUI_ASSET_ID = 123456789
+
+local KIDzUI = loadstring(game:HttpGet("https://github.com/KIDZ5/KIDzUIx2/releases/latest/download/bundled.luau"))()
+
+local Window = KIDzUI:CreateWindow({
+    Name = "My Script",
+})
+```
+
+## สิ่งที่ควรรู้
+
+- **อย่าเปลี่ยนโครงสร้าง model โดยไม่จำเป็น** เพราะ KIDzUI Legacy คาดหวัง object ภายในตามโครงสร้างของเวอร์ชันนั้น
+- **อัปโหลดใหม่เมื่อ model เปลี่ยน** หาก release ใหม่เปลี่ยนโครงสร้าง UI สำเนาเดิมอาจไม่ตรงกับ library รุ่นใหม่
+- **เก็บ Asset ID ของคุณไว้กับโปรเจกต์ที่เกี่ยวข้อง** เพื่อให้จัดการ version ได้ง่าย
+- **Key system UI เป็นส่วนแยก** และอาจมี asset ของตัวเองเมื่อเปิดใช้งาน

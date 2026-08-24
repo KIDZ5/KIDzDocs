@@ -1,0 +1,45 @@
+---
+title: การจัดการข้อผิดพลาด
+description: รูปแบบ JSON Error, HTTP status code และตัวอย่าง Error response
+---
+
+<Warning>`api.kidzui.example` เป็น placeholder จนกว่าจะมี Developer Platform backend จริง</Warning>
+
+## รูปแบบข้อผิดพลาด
+
+Error ตามสเปกคืน JSON ที่มี field `error`
+
+```json
+{ "error": "Description of what went wrong" }
+```
+
+## รหัสสถานะ
+
+| Code | ความหมาย | ใช้เมื่อ |
+|------|---------|------|
+| **400** | Bad Request | ขาด field ที่จำเป็น รูปแบบผิด หรือ JSON ไม่ถูกต้อง |
+| **401** | Unauthorized | ไม่ส่ง API token หรือ token ไม่ถูกต้อง |
+| **403** | Forbidden | ไม่มีสิทธิ์ ไม่มี plan/feature ที่ต้องใช้ หรือไม่ใช่เจ้าของ Project |
+| **404** | Not Found | ไม่พบ Project, Key, Version หรือ Webhook |
+| **429** | Too Many Requests | เกิน Rate limit |
+| **500** | Server Error | เกิดปัญหาภายใน backend |
+
+## ตัวอย่าง
+
+**Bad request** — ขาด field ที่จำเป็น
+
+```json
+{ "error": "key_id is required" }
+```
+
+**ไม่พบข้อมูล**
+
+```json
+{ "error": "Project not found" }
+```
+
+**ถูกจำกัดอัตราการเรียก**
+
+```json
+{ "error": "Rate limit exceeded. Maximum 100 requests per minute." }
+```

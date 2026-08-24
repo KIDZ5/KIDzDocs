@@ -1,0 +1,42 @@
+---
+title: ช่องกรอกข้อความ
+description: ช่องข้อความที่ commit ค่าเมื่อผู้เล่นกรอกเสร็จ
+icon: text-cursor-input
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+<KIDzProjectBanner />
+
+Input คือช่องกรอกข้อความ ค่าจะ commit เมื่อผู้เล่นคลิกออกจาก field หรือกด Enter ไม่ได้เรียก callback ทุกครั้งที่กดคีย์
+
+<Frame><img src="/kidzui-images/kidzui-gen2/fields.png" alt="Input, keybind และ color picker" /></Frame>
+
+```lua
+tab:CreateInput({
+    name = "Max players",
+    numeric = true,
+    value = "16",
+    placeholder = "Enter a number",
+    callback = function(text)
+        print("Committed:", text)
+    end,
+})
+```
+
+<Note>Input ใช้ความกว้างเต็มและอยู่ระดับ tab ให้สร้างบน tab โดยตรง ไม่ควรสร้างใน group</Note>
+
+## คุณสมบัติ
+<ResponseField name="name" type="string">ป้ายชื่อ</ResponseField>
+<ResponseField name="description" type="string">ข้อความช่วยอธิบาย เป็น optional</ResponseField>
+<ResponseField name="icon" type="string | number">ไอคอน (ไม่บังคับ)</ResponseField>
+<ResponseField name="value" type="string">ข้อความเริ่มต้น</ResponseField>
+<ResponseField name="placeholder" type="string">ข้อความจางที่แสดงตอน field ว่าง</ResponseField>
+<ResponseField name="numeric" type="boolean" default="false">รับเฉพาะตัวเลข เมื่อ commit จะคืนตัวเลขที่ถูกทำความสะอาดแล้ว หากข้อความไม่ถูกต้องจะย้อนกลับไปค่าก่อนหน้า</ResponseField>
+<ResponseField name="clearOnFocus" type="boolean" default="false">ล้าง field เมื่อได้รับ focus</ResponseField>
+<ResponseField name="flag" type="string" default="derived from name">Key สำหรับบันทึกค่า</ResponseField>
+<ResponseField name="forgetState" type="boolean" default="false">ไม่บันทึกค่า</ResponseField>
+<ResponseField name="callback" type="function">ทำงานพร้อมข้อความเมื่อ commit</ResponseField>
+
+## ตัวอ้างอิง
+<ResponseField name=".value" type="string">ข้อความปัจจุบัน</ResponseField>
+<ResponseField name="Set(value, skipCallback?)">ตั้งข้อความ</ResponseField>

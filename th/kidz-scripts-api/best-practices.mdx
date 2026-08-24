@@ -1,0 +1,99 @@
+---
+title: แนวทางปฏิบัติที่แนะนำ
+description: ออกแบบ integration ให้เร็วและทนทานด้วย Cache, Incremental sync, Server-side filtering และ Error handling
+---
+
+<Warning>
+  URL `api.kidzui.example` และ `scripts.kidzui.example` ในตัวอย่างเป็น placeholder ของ API contract จนกว่าจะมี backend จริง
+</Warning>
+
+แนวทางต่อไปนี้ช่วยลดจำนวน request ทำให้ integration ตอบสนองเร็วขึ้น และลดโอกาสเจอ `429`
+
+## แคชทุกอย่างที่เหมาะสม
+
+Response ตามสเปกใช้ `Cache-Control` และ `ETag` จึงควรมี cache ฝั่ง client หรือ server ซ้อนอีกชั้น
+
+<CardGroup cols={2}>
+  <Card title="เคารพ Cache-Control" icon="clock">อย่า request ซ้ำภายในช่วงเวลาที่ response ยังสด เช่น Trending เปลี่ยนช้ากว่า List ทั่วไป</Card>
+  <Card title="ใช้ ETags" icon="tag">เก็บ `ETag` แล้วส่ง `If-None-Match` เพื่อรับ `304` เมื่อข้อมูลไม่เปลี่ยน</Card>
+</CardGroup>
+
+```js
+const cache = new Map();
+async function getCached(url) {
+  const prev = cache.get(url);
+  const res = await fetch(url, prev ? { headers: { "If-None-Match": prev.etag } } : {});
+  if (res.status === 304) return prev.body;
+  const body = await res.json();
+  cache.set(url, { etag: res.headers.get("etag"), body });
+  return body;
+}
+```
+
+## ซิงก์แทนการดึงใหม่ทั้งหมด
+
+หากเก็บสำเนาแคตตาล็อกในเครื่องหรือ backend ของคุณ ไม่ควรไล่ดึงทุกหน้าซ้ำตามเวลา ให้ดึงเฉพาะข้อมูลที่เปลี่ยน
+
+<Steps>
+  <Step title="ทำ Full backfill หนึ่งครั้ง">ไล่ `GET /v1/scripts` โดยใช้ `sortBy=updatedAt&order=asc` และ `cursor` พร้อมเก็บค่า `updatedAt` สูงสุด</Step>
+  <Step title="จากนั้น Sync เฉพาะ Delta">เรียก `GET /v1/scripts?updatedSince=<lastSeen>&sortBy=updatedAt&order=asc` แล้ว upsert ผลลัพธ์</Step>
+  <Step title="ใช้ Batch สำหรับรายการที่รู้ id อยู่แล้ว">หากต้อง refresh Script หลายตัวที่รู้จักอยู่แล้ว ใช้ `POST /v1/scripts/batch` แทนการยิง request แยกทีละรายการ</Step>
+</Steps>
+
+## ใช้ URL ของ `loadstring` ตามสเปก
+
+Script object มี field `loadstring` สำหรับ execution endpoint เมื่อ backend จริงให้บริการ
+
+```lua
+loadstring(game:HttpGet(script.loadstring))()
+```
+
+<Warning>
+  ควรรันเฉพาะ Script ที่ผู้ใช้ตั้งใจเลือก และควรแสดงสถานะ `key` กับ `patched` ก่อน อย่า auto-execute ผลลัพธ์จาก Search
+</Warning>
+
+## กรองข้อมูลที่ฝั่งเซิร์ฟเวอร์
+
+ส่ง filter ไปใน query แทนการดึงข้อมูลกว้าง ๆ แล้วกรองฝั่ง client วิธีนี้เร็วกว่า ประหยัดกว่า และทำให้ pagination ถูกต้อง
+
+```bash
+curl "https://api.kidzui.example/v1/scripts?placeId=2753915549&key=0&verified=1&sortBy=views"
+```
+
+สามารถรวม filter เช่น `mode`, `key`, `universal`, `verified`, `patched`, `placeId`, `game`, `tag`, `ui`, `owner`, `minViews` และ `hasThumbnail` ตามสเปกของ [List endpoint](/th/kidz-scripts-api/endpoints/list)
+
+## ลดขนาดข้อมูลด้วย `fields`
+
+หากหน้า List ใช้เพียงบาง field ให้ request เฉพาะ field ที่จำเป็น
+
+```bash
+curl "https://api.kidzui.example/v1/scripts?fields=id,title,slug,image,loadstring&max=50"
+```
+
+`id` ควรถูกส่งกลับเสมอเพื่อให้ client จับคู่ข้อมูลได้
+
+## แสดงสัญญาณคุณภาพ
+
+| Field | ตัวอย่างการแสดงผล |
+| --- | --- |
+| `verified` | Badge ของ Creator ที่ verified |
+| `key` | แจ้งเตือนว่ามี Key system ก่อนรัน |
+| `patched` | แจ้งว่า Script อาจไม่ทำงานแล้ว |
+| `scriptType: "paid"` | แสดงสถานะ paid และลิงก์ซื้อเมื่อ backend มีข้อมูล |
+| `score`, `likeCount`, `views` | ใช้เรียงและเป็น social proof |
+
+## จัดการข้อผิดพลาดแบบยืดหยุ่น
+
+<CardGroup cols={2}>
+  <Card title="Branch ตาม Error code" icon="code">ใช้ `error.code` ที่คงที่แทนการเทียบข้อความ ดู [Errors](/th/kidz-scripts-api/errors)</Card>
+  <Card title="Back off เมื่อเจอ 429/503" icon="hourglass">เคารพ `Retry-After`, retry จำนวนน้อยพร้อม delay แล้วแสดงข้อความที่เข้าใจง่ายหากยังไม่สำเร็จ</Card>
+</CardGroup>
+
+## สิ่งที่ไม่ควรทำ
+
+<AccordionGroup>
+  <Accordion title="อย่า Poll ถี่เพื่อหวังข้อมูล Real-time">แคตตาล็อกไม่ใช่ real-time การเรียก Trending ทุกวินาทีทำให้เสีย budget โดยได้ข้อมูล cache เดิม ควรใช้ช่วงระดับนาที</Accordion>
+  <Accordion title="อย่าดึง Raw source จำนวนมาก">Endpoint `/raw` เหมาะกับการเปิด Script เป็นครั้งคราว ไม่ใช่สำหรับ mirror source ทั้งหมด</Accordion>
+  <Accordion title="อย่าแจก API key ไปกับ Client">Key ควรอยู่บน Server หากจำเป็นต้องเรียกจาก Client ให้ใช้ anonymous หรือ proxy ผ่าน backend ของคุณ</Accordion>
+  <Accordion title="อย่าคิดว่า Response shape จะไม่เปลี่ยน">API สามารถเพิ่ม field ใหม่ได้ Client ควร ignore field ที่ไม่รู้จักและไม่พึ่งตำแหน่งของ field</Accordion>
+</AccordionGroup>

@@ -1,0 +1,42 @@
+---
+title: ผู้สร้าง
+description: Public Creator profile และ Script ของ Creator
+---
+
+<Warning>`api.kidzui.example` เป็น placeholder ของ API contract จนกว่าจะมี backend จริง</Warning>
+
+## โปรไฟล์ผู้สร้าง
+
+```text
+GET https://api.kidzui.example/v1/owners/{username}
+```
+
+คืน public profile และสถิติรวมของ Creator โดยไม่ควรเปิดเผย internal user id หรืออีเมล
+
+<ParamField path="username" type="string" required>Username ของ Creator</ParamField>
+
+```json
+{
+  "result": {
+    "owner": {
+      "username": "somedev",
+      "verified": true,
+      "pro": true,
+      "avatar": "https://…",
+      "scriptCount": 12,
+      "totalViews": 482301,
+      "totalLikes": 9120
+    }
+  }
+}
+```
+
+คืน `404` หากไม่พบ Creator
+
+## สคริปต์ของผู้สร้าง
+
+```text
+GET https://api.kidzui.example/v1/owners/{username}/scripts
+```
+
+คืน Script live ของ Creator พร้อม [Filter, Sort และ Pagination](/th/kidz-scripts-api/endpoints/list#query-parameters) ตามสเปก

@@ -1,0 +1,68 @@
+---
+title: Toggle
+description: Switch a boolean on and off.
+icon: toggle-left
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/kidzui-project-banner.mdx'
+
+<KIDzProjectBanner />
+
+A toggle flips a boolean. `CreateSwitch` is an alias for the same element.
+
+<Frame>
+  <img src="/kidzui-images/kidzui-gen2/window.png" alt="Toggle elements, one on and one off" />
+</Frame>
+
+```lua
+local sprint = tab:CreateToggle({
+    name = "Auto Sprint",
+    flag = "AutoSprint",
+    value = true,
+    callback = function(value)
+        print("Auto Sprint:", value)
+    end,
+})
+
+sprint:Set(false)
+```
+
+## Properties
+
+<ResponseField name="name" type="string">
+  The label.
+</ResponseField>
+
+<ResponseField name="description" type="string">
+  Hint text under the label. Optional.
+</ResponseField>
+
+<ResponseField name="icon" type="string | number">
+  An icon shown beside the label. Optional.
+</ResponseField>
+
+<ResponseField name="value" type="boolean" default="false">
+  The initial state.
+</ResponseField>
+
+<ResponseField name="flag" type="string" default="derived from name">
+  The save key. Optional.
+</ResponseField>
+
+<ResponseField name="forgetState" type="boolean" default="false">
+  Skip saving.
+</ResponseField>
+
+<ResponseField name="callback" type="function">
+  Runs with the new value on every change.
+</ResponseField>
+
+## Handle
+
+<ResponseField name=".value" type="boolean">
+  The current state.
+</ResponseField>
+
+<ResponseField name="Set(value, skipCallback?)">
+  Set the state. Pass `true` as the second argument to skip the callback.
+</ResponseField>

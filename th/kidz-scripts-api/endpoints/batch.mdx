@@ -1,0 +1,28 @@
+---
+title: ดึงหลายรายการพร้อมกัน
+description: Resolve Script หลายรายการใน Request เดียว
+---
+
+<Warning>`api.kidzui.example` เป็น placeholder ของ API contract จนกว่าจะมี backend จริง</Warning>
+
+ตามสเปก Batch resolve รับ Script สูงสุด **20** รายการแบบ anonymous หรือ **100** เมื่อใช้ API key โดยอ้างด้วย id, slug หรือ shortId เหมาะกับการ refresh รายการที่รู้จักอยู่แล้ว เช่น Saved list หรือ local cache
+
+```bash
+curl -X POST "https://api.kidzui.example/v1/scripts/batch" \
+  -H "Content-Type: application/json" \
+  -d '{ "refs": ["blox-fruits-hub", "lst_9f2c…", "Ab3xK9q"] }'
+```
+
+## เนื้อหาคำขอ
+
+<ParamField body="refs" type="string[]" required>Array ของ id, slug หรือ shortId โดยรายการซ้ำจะถูก de-duplicate</ParamField>
+
+## การตอบกลับ
+
+<ResponseField name="result.scripts" type="Script[]">Script ที่ resolve สำเร็จและอยู่ในสถานะ live</ResponseField>
+<ResponseField name="result.missing" type="string[]">ref ที่ไม่ตรงกับ Script live</ResponseField>
+<ResponseField name="result.count" type="number">จำนวน Script ที่คืนกลับ</ResponseField>
+
+<Note>
+  Batch เป็น `POST` จึงไม่เหมาะกับ shared edge cache เท่า GET สำหรับการ browse ให้ใช้ List หรือ Search และใช้ Batch เมื่อมีชุด ref ที่รู้จักอยู่แล้ว
+</Note>

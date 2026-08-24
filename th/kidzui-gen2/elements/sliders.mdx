@@ -1,0 +1,42 @@
+---
+title: สไลเดอร์
+description: เลือกตัวเลขภายในช่วงด้วยการลาก
+icon: sliders-horizontal
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+<KIDzProjectBanner />
+
+Slider ใช้เลือกตัวเลขระหว่างค่าต่ำสุดและค่าสูงสุด Callback จะถูกเรียกขณะค่ากำลังเปลี่ยน
+
+<Frame><img src="/kidzui-images/kidzui-gen2/window.png" alt="Slider ภายใน KIDzUI" /></Frame>
+
+```lua
+tab:CreateSlider({
+    name = "Field of view",
+    range = { 70, 120 },
+    increment = 1,
+    value = 90,
+    suffix = "°",
+    callback = function(value)
+        workspace.CurrentCamera.FieldOfView = value
+    end,
+})
+```
+
+## คุณสมบัติ
+<ResponseField name="name" type="string">ป้ายชื่อ</ResponseField>
+<ResponseField name="description" type="string">ข้อความช่วยอธิบาย เป็น optional</ResponseField>
+<ResponseField name="icon" type="string | number">ไอคอน (ไม่บังคับ)</ResponseField>
+<ResponseField name="range" type="{ number }" default="{ 0, 100 }">ขอบเขตเป็น `{ min, max }`</ResponseField>
+<ResponseField name="increment" type="number" default="1">Step ของ slider โดยนับจาก `min`; ค่าขอบทั้งสองยังเลือกได้แม้ช่วงไม่หาร step ลงตัว</ResponseField>
+<ResponseField name="value" type="number" default="min">ค่าเริ่มต้น</ResponseField>
+<ResponseField name="suffix" type="string">หน่วยที่แสดงหลังตัวเลข</ResponseField>
+<ResponseField name="minimal" type="boolean" default="false">แสดงเฉพาะ track โดยไม่มี label เหมาะกับ row ที่หนาแน่น</ResponseField>
+<ResponseField name="flag" type="string" default="derived from name">Key สำหรับบันทึกค่า</ResponseField>
+<ResponseField name="forgetState" type="boolean" default="false">ไม่บันทึกค่า</ResponseField>
+<ResponseField name="callback" type="function">ทำงานพร้อมค่าล่าสุดขณะที่ slider เคลื่อน</ResponseField>
+
+## ตัวอ้างอิง
+<ResponseField name=".value" type="number">ค่าปัจจุบัน</ResponseField>
+<ResponseField name="Set(value, skipCallback?)">ตั้งค่า ส่ง `true` เป็น argument ที่สองเพื่อข้าม callback</ResponseField>

@@ -1,0 +1,57 @@
+---
+title: API แพลตฟอร์มนักพัฒนา
+description: สเปกสำหรับเข้าถึง Project, Analytics, Keys และ Versions ของ KIDz Developer Platform ผ่านโปรแกรม
+---
+
+<Warning>
+  Developer Platform backend ยังไม่มี public KIDz endpoint ที่ตรวจสอบแล้วใน repository นี้ ตัวอย่าง `api.kidzui.example` เป็น placeholder ของ API contract เท่านั้น
+</Warning>
+
+## URL หลัก
+
+```text
+https://api.kidzui.example/v1
+```
+
+Endpoint ตามสเปกคืน JSON และ error ใช้รูปแบบมาตรฐาน
+
+```json
+{ "error": "Description of what went wrong" }
+```
+
+## เริ่มต้นอย่างรวดเร็ว
+
+ตัวอย่างดึงรายการ Project เมื่อ backend พร้อมใช้งาน
+
+```bash
+curl https://api.kidzui.example/v1/projects \
+  -H "Authorization: Bearer kdt_your_token_here"
+```
+
+```json
+{
+  "projects": [
+    {
+      "id": "a1b2c3d4-...",
+      "name": "My Script",
+      "script_id": "sid_abc123xyz456",
+      "verified": 1,
+      "status": "active"
+    }
+  ]
+}
+```
+
+## สิ่งที่ API ออกแบบให้ทำได้
+
+| ทรัพยากร | การดำเนินการ |
+|----------|-----------|
+| **Projects** | แสดงทั้งหมดและดูรายละเอียด |
+| **Analytics** | Query execution, user, executor และ trend |
+| **Keys** | แสดง key ที่ออกแล้ว, revoke ตาม ID และ bulk revoke |
+| **Versions** | แสดง version และ rollback ไป version ก่อนหน้า |
+| **Webhooks** | แสดง webhook endpoint ที่ตั้งค่าไว้ |
+
+## ข้อจำกัดการเรียกใช้งาน
+
+ตามสเปกจำกัดที่ 100 requests ต่อนาทีต่อ API token ดู [Rate Limits](/th/kidzui-developer-api/rate-limits)

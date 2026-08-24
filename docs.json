@@ -1,0 +1,490 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "KIDz Docs",
+  "description": "Official bilingual documentation for KIDz projects, including KIDzUI Legacy, KIDzUI Gen2, KIDz Scripts API, and developer guides.",
+  "colors": {
+    "primary": "#168BFF",
+    "light": "#36C7FF",
+    "dark": "#0877F9"
+  },
+  "background": {
+    "decoration": "grid",
+    "color": {
+      "light": "#FFFFFF",
+      "dark": "#080C14"
+    }
+  },
+  "appearance": {
+    "default": "dark",
+    "strict": true
+  },
+  "icons": {
+    "library": "lucide"
+  },
+  "favicon": "/brand/favicon.ico",
+  "logo": {
+    "light": "/brand/kidz-nav-icon-128.png",
+    "dark": "/brand/kidz-nav-icon-128.png",
+    "href": "/"
+  },
+  "styling": {
+    "eyebrows": "section",
+    "codeblocks": "dark"
+  },
+  "navigation": {
+    "products": [
+      {
+        "product": "EN",
+        "description": "English",
+        "icon": "/brand/lang-en.svg",
+        "tabs": [
+          {
+            "tab": "Home",
+            "groups": [
+              {
+                "group": "Start here",
+                "pages": [
+                  "index",
+                  "about",
+                  "download",
+                  "discord",
+                  "contact"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "KIDzUI Legacy",
+            "groups": [
+              {
+                "group": "Overview",
+                "pages": [
+                  "kidzui-legacy"
+                ]
+              },
+              {
+                "group": "Getting started",
+                "pages": [
+                  "kidzui-legacy/getting-started",
+                  "kidzui-legacy/windows",
+                  "kidzui-legacy/notifications"
+                ]
+              },
+              {
+                "group": "Elements",
+                "pages": [
+                  "kidzui-legacy/elements/interactive",
+                  "kidzui-legacy/elements/keybinds",
+                  "kidzui-legacy/elements/text"
+                ]
+              },
+              {
+                "group": "Configuration",
+                "pages": [
+                  "kidzui-legacy/themes"
+                ]
+              },
+              {
+                "group": "Security",
+                "pages": [
+                  "kidzui-legacy/anti-detection",
+                  "kidzui-legacy/secure-mode"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "KIDzUI Gen2",
+            "groups": [
+              {
+                "group": "Get started",
+                "pages": [
+                  "kidzui-gen2",
+                  "kidzui-gen2/getting-started",
+                  "kidzui-gen2/preview",
+                  "kidzui-gen2/windows",
+                  "kidzui-gen2/tabs"
+                ]
+              },
+              {
+                "group": "Elements",
+                "pages": [
+                  "kidzui-gen2/elements/overview",
+                  "kidzui-gen2/elements/buttons",
+                  "kidzui-gen2/elements/toggles",
+                  "kidzui-gen2/elements/sliders",
+                  "kidzui-gen2/elements/dropdowns",
+                  "kidzui-gen2/elements/inputs",
+                  "kidzui-gen2/elements/keybinds",
+                  "kidzui-gen2/elements/color-pickers",
+                  "kidzui-gen2/elements/stats",
+                  "kidzui-gen2/elements/text",
+                  "kidzui-gen2/elements/dividers"
+                ]
+              },
+              {
+                "group": "Feedback",
+                "pages": [
+                  "kidzui-gen2/notifications",
+                  "kidzui-gen2/popups",
+                  "kidzui-gen2/tags"
+                ]
+              },
+              {
+                "group": "Configuration",
+                "pages": [
+                  "kidzui-gen2/saving",
+                  "kidzui-gen2/themes",
+                  "kidzui-gen2/localization"
+                ]
+              },
+              {
+                "group": "Security",
+                "pages": [
+                  "kidzui-gen2/secure-mode"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "KIDz Scripts API",
+            "groups": [
+              {
+                "group": "Overview",
+                "pages": [
+                  "kidz-scripts-api"
+                ]
+              },
+              {
+                "group": "Guides",
+                "pages": [
+                  "kidz-scripts-api/authentication",
+                  "kidz-scripts-api/rate-limits",
+                  "kidz-scripts-api/pagination",
+                  "kidz-scripts-api/errors",
+                  "kidz-scripts-api/best-practices",
+                  "kidz-scripts-api/examples",
+                  "kidz-scripts-api/schema"
+                ]
+              },
+              {
+                "group": "Endpoints",
+                "pages": [
+                  "kidz-scripts-api/endpoints/list",
+                  "kidz-scripts-api/endpoints/search",
+                  "kidz-scripts-api/endpoints/trending",
+                  "kidz-scripts-api/endpoints/get",
+                  "kidz-scripts-api/endpoints/batch",
+                  "kidz-scripts-api/endpoints/games",
+                  "kidz-scripts-api/endpoints/owners",
+                  "kidz-scripts-api/endpoints/misc"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Developer API",
+            "groups": [
+              {
+                "group": "Developer platform",
+                "pages": [
+                  "kidzui-developer-api",
+                  "kidzui-developer-api/authentication",
+                  "kidzui-developer-api/projects",
+                  "kidzui-developer-api/analytics",
+                  "kidzui-developer-api/keys",
+                  "kidzui-developer-api/versions",
+                  "kidzui-developer-api/webhooks",
+                  "kidzui-developer-api/rate-limits",
+                  "kidzui-developer-api/errors"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Extra",
+            "groups": [
+              {
+                "group": "More guides",
+                "pages": [
+                  "kidzui-marketplace/tier-id",
+                  "kidzui-faq/posting"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "product": "TH",
+        "description": "ภาษาไทย",
+        "icon": "/brand/lang-th.svg",
+        "tabs": [
+          {
+            "tab": "หน้าแรก",
+            "groups": [
+              {
+                "group": "เริ่มต้นที่นี่",
+                "pages": [
+                  "th",
+                  "th/about",
+                  "th/download",
+                  "th/discord",
+                  "th/contact"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "KIDzUI Legacy",
+            "groups": [
+              {
+                "group": "ภาพรวม",
+                "pages": [
+                  "th/kidzui-legacy"
+                ]
+              },
+              {
+                "group": "เริ่มต้นใช้งาน",
+                "pages": [
+                  "th/kidzui-legacy/getting-started",
+                  "th/kidzui-legacy/windows",
+                  "th/kidzui-legacy/notifications"
+                ]
+              },
+              {
+                "group": "องค์ประกอบ",
+                "pages": [
+                  "th/kidzui-legacy/elements/interactive",
+                  "th/kidzui-legacy/elements/keybinds",
+                  "th/kidzui-legacy/elements/text"
+                ]
+              },
+              {
+                "group": "การตั้งค่า",
+                "pages": [
+                  "th/kidzui-legacy/themes"
+                ]
+              },
+              {
+                "group": "ความปลอดภัย",
+                "pages": [
+                  "th/kidzui-legacy/anti-detection",
+                  "th/kidzui-legacy/secure-mode"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "KIDzUI Gen2",
+            "groups": [
+              {
+                "group": "เริ่มต้นใช้งาน",
+                "pages": [
+                  "th/kidzui-gen2",
+                  "th/kidzui-gen2/getting-started",
+                  "th/kidzui-gen2/preview",
+                  "th/kidzui-gen2/windows",
+                  "th/kidzui-gen2/tabs"
+                ]
+              },
+              {
+                "group": "องค์ประกอบ",
+                "pages": [
+                  "th/kidzui-gen2/elements/overview",
+                  "th/kidzui-gen2/elements/buttons",
+                  "th/kidzui-gen2/elements/toggles",
+                  "th/kidzui-gen2/elements/sliders",
+                  "th/kidzui-gen2/elements/dropdowns",
+                  "th/kidzui-gen2/elements/inputs",
+                  "th/kidzui-gen2/elements/keybinds",
+                  "th/kidzui-gen2/elements/color-pickers",
+                  "th/kidzui-gen2/elements/stats",
+                  "th/kidzui-gen2/elements/text",
+                  "th/kidzui-gen2/elements/dividers"
+                ]
+              },
+              {
+                "group": "การแจ้งเตือนและข้อความตอบกลับ",
+                "pages": [
+                  "th/kidzui-gen2/notifications",
+                  "th/kidzui-gen2/popups",
+                  "th/kidzui-gen2/tags"
+                ]
+              },
+              {
+                "group": "การตั้งค่า",
+                "pages": [
+                  "th/kidzui-gen2/saving",
+                  "th/kidzui-gen2/themes",
+                  "th/kidzui-gen2/localization"
+                ]
+              },
+              {
+                "group": "ความปลอดภัย",
+                "pages": [
+                  "th/kidzui-gen2/secure-mode"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "KIDz Scripts API",
+            "groups": [
+              {
+                "group": "ภาพรวม",
+                "pages": [
+                  "th/kidz-scripts-api"
+                ]
+              },
+              {
+                "group": "คู่มือ",
+                "pages": [
+                  "th/kidz-scripts-api/authentication",
+                  "th/kidz-scripts-api/rate-limits",
+                  "th/kidz-scripts-api/pagination",
+                  "th/kidz-scripts-api/errors",
+                  "th/kidz-scripts-api/best-practices",
+                  "th/kidz-scripts-api/examples",
+                  "th/kidz-scripts-api/schema"
+                ]
+              },
+              {
+                "group": "จุดเชื่อมต่อ API",
+                "pages": [
+                  "th/kidz-scripts-api/endpoints/list",
+                  "th/kidz-scripts-api/endpoints/search",
+                  "th/kidz-scripts-api/endpoints/trending",
+                  "th/kidz-scripts-api/endpoints/get",
+                  "th/kidz-scripts-api/endpoints/batch",
+                  "th/kidz-scripts-api/endpoints/games",
+                  "th/kidz-scripts-api/endpoints/owners",
+                  "th/kidz-scripts-api/endpoints/misc"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "API นักพัฒนา",
+            "groups": [
+              {
+                "group": "แพลตฟอร์มนักพัฒนา",
+                "pages": [
+                  "th/kidzui-developer-api",
+                  "th/kidzui-developer-api/authentication",
+                  "th/kidzui-developer-api/projects",
+                  "th/kidzui-developer-api/analytics",
+                  "th/kidzui-developer-api/keys",
+                  "th/kidzui-developer-api/versions",
+                  "th/kidzui-developer-api/webhooks",
+                  "th/kidzui-developer-api/rate-limits",
+                  "th/kidzui-developer-api/errors"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "เพิ่มเติม",
+            "groups": [
+              {
+                "group": "คู่มือเพิ่มเติม",
+                "pages": [
+                  "th/kidzui-marketplace/tier-id",
+                  "th/kidzui-faq/posting"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "global": {
+      "anchors": [
+        {
+          "anchor": "GitHub",
+          "href": "https://github.com/KIDZ5/KIDzUIx2",
+          "icon": "github"
+        },
+        {
+          "anchor": "Issues",
+          "href": "https://github.com/KIDZ5/KIDzUIx2/issues",
+          "icon": "circle-dot"
+        }
+      ]
+    }
+  },
+  "navbar": {
+    "links": [
+      {
+        "type": "github",
+        "label": "GitHub",
+        "href": "https://github.com/KIDZ5/KIDzUIx2"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Discord",
+      "href": "https://discord.gg/YNeQTXhASV"
+    }
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "cursor",
+      "vscode"
+    ]
+  },
+  "search": {
+    "prompt": "Search KIDz Docs, KIDzUI, APIs, examples, and Thai translations"
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/KIDZ5/KIDzUIx2"
+    },
+    "links": [
+      {
+        "header": "KIDz Docs",
+        "items": [
+          {
+            "label": "About",
+            "href": "/about"
+          },
+          {
+            "label": "Download",
+            "href": "/download"
+          },
+          {
+            "label": "Contact",
+            "href": "/contact"
+          },
+          {
+            "label": "Discord",
+            "href": "https://discord.gg/YNeQTXhASV"
+          }
+        ]
+      },
+      {
+        "header": "Projects",
+        "items": [
+          {
+            "label": "KIDzUI Gen2",
+            "href": "/kidzui-gen2"
+          },
+          {
+            "label": "KIDzUI Legacy",
+            "href": "/kidzui-legacy"
+          },
+          {
+            "label": "KIDz Scripts API",
+            "href": "/kidz-scripts-api"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+---
+title: การอ่านระดับสิทธิ์
+description: วิธีให้สคริปต์อ่านว่า Buyer ชำระเงินสำหรับ Tier ใด
+---
+
+เมื่อ key ของ Buyer ผ่านการ validate ระบบตามสเปกจะ inject global `KIDZ` ก่อนเริ่มรันโค้ดของคุณ สามารถอ่านค่าเพื่อแยกพฤติกรรมตาม Tier ที่ผู้ใช้มี
+
+## ตัวแปรส่วนกลาง `KIDZ`
+
+```lua
+getgenv().KIDZ = {
+    Tier = {
+        id = "gold",
+        name = "Gold Tier"
+    },
+    Source = "whitelist",
+    ExpiresAt = nil
+}
+```
+
+| Field | คำอธิบาย |
+|-------|-------------|
+| `Tier.id` | Slug แบบคงที่ของ Tier ควรใช้ค่านี้สำหรับ logic |
+| `Tier.name` | ชื่อที่ใช้แสดงใน UI |
+| `Source` | `"whitelist"` สำหรับ paid key และ `"checkpoint"` สำหรับ free ad-gated key ตามสเปกเดิม |
+| `ExpiresAt` | Unix seconds สำหรับ subscription หรือ `nil` สำหรับ key ถาวร |
+
+## แยกการทำงานตาม Tier
+
+```lua
+local tier = getgenv().KIDZ and getgenv().KIDZ.Tier
+local tierId = tier and tier.id or "free"
+
+if tierId == "gold" then
+    enableGoldFeatures()
+elseif tierId == "silver" then
+    enableSilverFeatures()
+else
+    enableBasicFeatures()
+end
+```
+
+ควร fallback เป็น `"free"` เมื่อไม่พบ global เพราะสคริปต์อาจทำงานนอก flow ของระบบ key
+
+## อ่านค่าเพียงครั้งเดียว
+
+Runtime อยู่ภายใต้ environment ของผู้ใช้ ค่า `getgenv().KIDZ` อาจถูกเปลี่ยนหลังจากสคริปต์เริ่มทำงาน หากใช้ค่านี้สำหรับ feature branching ควรอ่านและ cache ไว้ครั้งเดียวตอนเริ่มสคริปต์
+
+```lua
+local KIDZ_TIER = (getgenv().KIDZ and getgenv().KIDZ.Tier and getgenv().KIDZ.Tier.id) or "free"
+```

@@ -1,0 +1,58 @@
+---
+title: ป๊อปอัป
+description: Modal card บนฉากหลังที่ถูกทำให้มืด เหมาะกับการตัดสินใจหรือแสดง changelog
+icon: message-square
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzProjectBanner />
+
+`window:Popup(props)` แสดง modal card เหนือ backdrop ที่ถูกทำให้มืด ใช้ `options` สำหรับ dialog ที่มีตัวเลือก หรือใช้ `boxes` สำหรับ changelog โดยคืน handle ที่มี `Close()`
+
+<Frame>
+  <img src="/kidzui-images/kidzui-gen2/popup.png" alt="popup ยืนยันที่แสดงเหนือ backdrop" />
+</Frame>
+
+## กล่องโต้ตอบสำหรับเลือกคำตอบ
+
+```lua
+window:Popup({
+    title = "Reset everything?",
+    content = "This clears every saved value. You can't undo it.",
+    options = {
+        { text = "Cancel" },
+        { text = "Reset", style = "danger", callback = function() end },
+    },
+})
+```
+
+## บันทึกการเปลี่ยนแปลง
+
+```lua
+window:Popup({
+    title = "What's new",
+    subtitle = "Version 2.1",
+    boxes = {
+        { title = "Modal popups", description = "A new centred dialog.", icon = 93364949241311 },
+        { title = "Faster reveals", description = "Pages open instantly." },
+    },
+    options = { { text = "Got it", style = "primary" } },
+})
+```
+
+## คุณสมบัติ
+
+<ResponseField name="title" type="string" default='"Popup"'>หัวข้อ</ResponseField>
+<ResponseField name="subtitle" type="string">ข้อความบรรทัดเล็กใต้ title</ResponseField>
+<ResponseField name="icon" type="string | number">ไอคอนข้างหัวข้อ</ResponseField>
+<ResponseField name="content" type="string">ย่อหน้าเนื้อหา รองรับการตัดบรรทัด และเลื่อนภายใน card หากข้อความยาว</ResponseField>
+<ResponseField name="boxes" type="{ box }">
+  รายการ card ที่จะแสดงแทน paragraph แต่ละ `box` รับ `title` และเลือกใส่ `description` กับ `icon` ได้
+</ResponseField>
+<ResponseField name="options" type="{ option }" default="one dismiss button">
+  ปุ่มด้านล่าง แต่ละ `option` รับ `text`, `style` แบบ `"neutral"`, `"primary"`, หรือ `"danger"` และ `callback` ที่จะทำงานก่อน popup ปิด
+</ResponseField>
+<ResponseField name="dismissable" type="boolean" default="true">
+  อนุญาตให้คลิก backdrop หรือกด Escape เพื่อปิด popup
+</ResponseField>

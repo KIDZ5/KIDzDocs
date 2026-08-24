@@ -1,0 +1,69 @@
+---
+title: การบันทึก
+description: บันทึกสถานะอัตโนมัติ อ่านและเขียนค่า รวมถึงเก็บหลาย configuration ได้
+icon: save
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzProjectBanner />
+
+ส่ง `configuration` table ให้ `CreateWindow` เพื่อให้ window จัดการบันทึก state ให้ Element ที่มีค่าทุกตัวจะถูกบันทึก เว้นแต่ตั้ง `forgetState = true` และเมื่อโหลดกลับจะคืนชนิดข้อมูลเดิม
+
+```lua
+local window = KIDzUI:CreateWindow({
+    name = "Example Hub",
+    configuration = {
+        autoSave = true,      -- save on change
+        autoLoad = true,      -- load on first open
+        fileName = "MyConfig",
+        customFolder = "MyGame", -- optional
+    },
+})
+```
+
+ไฟล์จะถูกเขียนไปยัง `KIDzUI/Configurations/[customFolder/]<fileName>.kidzui` ตอนโหลด ค่าแต่ละตัวจะถูก apply ผ่าน element ของมัน ทำให้ callback ทำงานและ configuration มีผลจริง ไม่ใช่แค่เปลี่ยนภาพบน UI
+
+`autoLoad` ทำงานครั้งเดียวเมื่อ window เปิดครั้งแรก การเปิด window ซ้ำจึงไม่เขียนทับค่าที่ผู้ใช้แก้แต่ยังไม่บันทึก Element ที่สร้างหลังจากช่วง auto-load ก็ยังสามารถ restore ค่าตัวเองได้ เช่น tab ที่สร้างหลังรอข้อมูลจาก server
+
+สามารถสั่ง save และ load เองได้ด้วย
+
+```lua
+window:Save()
+window:Load()
+```
+
+## อ่านและเขียนค่า
+
+เข้าถึงค่าที่บันทึกไว้ด้วย flag ได้โดยไม่ต้องเก็บ handle ของ element
+
+```lua
+if window.Flags.AutoSprint then ... end   -- read a live value
+window.Flags.AutoSprint = false           -- set it, updates the UI and fires the callback
+
+window:Get("FieldOfView")                 -- the same read, as a method
+window:Set("FieldOfView", 100)            -- the same write, returns false if the flag is unknown
+
+for flag, value in window.Flags do        -- iterate every saved value
+    print(flag, value)
+end
+```
+
+<Tip>
+  กำหนด `flag` เองเมื่อชื่อ element ถูกแปลภาษา อาจถูกเปลี่ยนชื่อ หรือมีโอกาสซ้ำกับ element อื่น Flag ที่คงที่จะช่วยให้ไฟล์บันทึกยังใช้ได้แม้ชื่อบน UI เปลี่ยน
+</Tip>
+
+## หลายชุดการตั้งค่า
+
+ส่งชื่อเข้าไปเพื่อเก็บหลาย configuration และสลับใช้งานภายหลัง Named configuration จะอยู่ข้างไฟล์ default ใน folder เดียวกัน
+
+```lua
+window:Save("PvP Loadout")
+window:Load("PvP Loadout")
+window:ListConfigs()
+window:DeleteConfig("PvP Loadout")
+```
+
+<Note>
+  เมื่อเปิดระบบบันทึก ใน settings tab จะมีส่วน **Configurations** ให้ผู้เล่น save, load, overwrite และ delete configuration ได้โดยไม่ต้องเขียนโค้ดเพิ่ม
+</Note>

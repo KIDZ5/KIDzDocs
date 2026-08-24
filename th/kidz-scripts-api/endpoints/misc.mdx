@@ -1,0 +1,51 @@
+---
+title: คำแนะนำ สถิติ และสถานะระบบ
+description: Autocomplete, Trending searches, Catalogue stats, Health check และ OpenAPI spec
+---
+
+<Warning>`api.kidzui.example` เป็น placeholder ของ API contract จนกว่าจะมี backend จริง</Warning>
+
+## คำแนะนำอัตโนมัติ (Autocomplete)
+
+```text
+GET https://api.kidzui.example/v1/suggest?q={q}
+```
+
+Endpoint น้ำหนักเบาสำหรับ autocomplete ของช่องค้นหา โดยคืน Title, Tag และ Game ที่ตรงกับคำค้น เหมาะกับ Typeahead มากกว่า Full Search
+
+<ParamField query="q" type="string" required>อย่างน้อย 2 ตัวอักษร</ParamField>
+<ParamField query="max" type="integer" default="8">สูงสุด 15 ต่อกลุ่ม</ParamField>
+
+## คำค้นหาที่กำลังมาแรง
+
+```text
+GET https://api.kidzui.example/v1/trending/searches
+```
+
+คืน Search query ที่ได้รับความนิยมในช่วงเวลาที่กำหนด เหมาะกับ Trending strip
+
+<ParamField query="max" type="integer" default="20">สูงสุด 50</ParamField>
+
+## สถิติแคตตาล็อก
+
+```text
+GET https://api.kidzui.example/v1/stats
+```
+
+คืนจำนวนรวมของ Script, Game, Verified Script และข้อมูลสถิติระดับแคตตาล็อก
+
+## สถานะระบบ
+
+```text
+GET https://api.kidzui.example/v1/health
+```
+
+Health check สำหรับ service และ database ตามสเปก ไม่ควร cache และคืน `200` เมื่อปกติ หรือ `503` เมื่อระบบ degraded
+
+## สเปก OpenAPI
+
+```text
+GET https://api.kidzui.example/v1/openapi.json
+```
+
+สเปกแบบ machine-readable ตาม [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0) สำหรับใช้กับ Swagger UI, Postman หรือ code generator เมื่อ backend จริงเผยแพร่ไฟล์นี้

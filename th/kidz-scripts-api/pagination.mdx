@@ -1,0 +1,74 @@
+---
+title: การแบ่งหน้าและแคช
+description: แบ่งหน้าผลลัพธ์ ใช้ Cursor สำหรับข้อมูลจำนวนมาก และใช้ ETag ลดการอ่านซ้ำ
+---
+
+<Warning>
+  URL `api.kidzui.example` เป็น placeholder ของ API contract จนกว่าจะมี backend จริง
+</Warning>
+
+List endpoint คืน `meta` object ซึ่งมีข้อมูลที่จำเป็นสำหรับ pagination และอาจ mirror อยู่ใน `result` ด้วย
+
+```json
+"meta": {
+  "page": 1,
+  "max": 20,
+  "count": 20,
+  "total": 412,
+  "totalPages": 21,
+  "nextPage": 2,
+  "nextCursor": "eyJ2IjoxNzg…"
+}
+```
+
+## การแบ่งหน้าแบบ Page
+
+วิธีง่ายที่สุดคือใช้ `?page=2&max=50` เหมาะกับ UI ที่ต้องการข้ามไปหน้าที่ระบุหรือแสดง “Page X of Y”
+
+```bash
+curl "https://api.kidzui.example/v1/scripts?page=2&max=50&sortBy=views"
+```
+
+ตามสเปก `max` ถูกจำกัดที่ **20** สำหรับ anonymous และ **100** เมื่อใช้ key ค่า `total` กับ `totalPages` บอกจำนวนทั้งหมด และ `nextPage` จะเป็น `null` ในหน้าสุดท้าย
+
+## การแบ่งหน้าแบบ Cursor
+
+Page-based pagination อาจข้ามหรือซ้ำรายการหากข้อมูลต้นทางเปลี่ยนระหว่าง request สำหรับการไล่ข้อมูลชุดใหญ่แบบเสถียรควรใช้ `nextCursor`
+
+```bash
+curl "https://api.kidzui.example/v1/scripts?max=100&sortBy=createdAt"
+# → meta.nextCursor = "eyJ2IjoxNzg…"
+
+curl "https://api.kidzui.example/v1/scripts?max=100&sortBy=createdAt&cursor=eyJ2IjoxNzg…"
+```
+
+เมื่อส่ง `cursor` ค่า `page` จะถูกข้ามและไม่คำนวณ total เพื่อประหยัดงาน ให้เรียกต่อจน `nextCursor` เป็น `null`
+
+<Note>
+  Cursor ผูกกับค่า `sortBy` และ `order` ที่ใช้ตอนสร้าง Cursor ควรใช้ค่าเดิมตลอดการไล่หน้าในชุดเดียวกัน
+</Note>
+
+## การซิงก์แบบเพิ่มเฉพาะข้อมูลใหม่
+
+สำหรับ local mirror ให้ sort ด้วย `updatedAt` แบบ ascending แล้วส่ง `updatedSince` เป็น Unix timestamp หรือ ISO 8601 เพื่อรับเฉพาะ Script ที่เปลี่ยนหลังเวลานั้น
+
+```bash
+curl "https://api.kidzui.example/v1/scripts?updatedSince=2026-05-01T00:00:00Z&sortBy=updatedAt&order=asc&max=100"
+```
+
+เก็บค่า `updatedAt` ที่มากที่สุดที่พบ แล้วใช้เป็น `updatedSince` ในรอบถัดไป
+
+## การแคชและ ETag
+
+Response ที่ cache ได้ควรมี `Cache-Control` และ `ETag` ส่ง ETag กลับผ่าน `If-None-Match` เพื่อรับ `304 Not Modified` เมื่อข้อมูลไม่เปลี่ยน ทำให้ไม่ต้องดาวน์โหลด body ซ้ำ
+
+```bash
+curl -i "https://api.kidzui.example/v1/scripts/trending"
+# → ETag: W/"a1b2c3…"
+
+curl -i "https://api.kidzui.example/v1/scripts/trending" \
+  -H 'If-None-Match: W/"a1b2c3…"'
+# → HTTP/1.1 304 Not Modified
+```
+
+Header `X-Cache` สามารถใช้บอกว่า response มาจาก edge cache (`HIT`), origin (`MISS`) หรือ cached copy ระหว่าง upstream มีปัญหา (`STALE`)

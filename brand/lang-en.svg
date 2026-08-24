@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="20" viewBox="0 0 28 20" fill="none">
+  <defs><clipPath id="c"><rect width="28" height="20" rx="4"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="28" height="20" fill="#fff"/>
+    <path d="M0 0h28v1.54H0zm0 3.08h28v1.54H0zm0 3.08h28V7.7H0zm0 3.08h28v1.54H0zm0 3.08h28v1.54H0zm0 3.08h28v1.54H0zm0 3.08h28V20H0z" fill="#B22234"/>
+    <rect width="12.2" height="10.78" fill="#3C3B6E"/>
+    <g fill="#fff" opacity=".95">
+      <circle cx="1.2" cy="1.1" r=".45"/><circle cx="3.2" cy="1.1" r=".45"/><circle cx="5.2" cy="1.1" r=".45"/><circle cx="7.2" cy="1.1" r=".45"/><circle cx="9.2" cy="1.1" r=".45"/><circle cx="11.2" cy="1.1" r=".45"/>
+      <circle cx="2.2" cy="2.7" r=".45"/><circle cx="4.2" cy="2.7" r=".45"/><circle cx="6.2" cy="2.7" r=".45"/><circle cx="8.2" cy="2.7" r=".45"/><circle cx="10.2" cy="2.7" r=".45"/>
+      <circle cx="1.2" cy="4.3" r=".45"/><circle cx="3.2" cy="4.3" r=".45"/><circle cx="5.2" cy="4.3" r=".45"/><circle cx="7.2" cy="4.3" r=".45"/><circle cx="9.2" cy="4.3" r=".45"/><circle cx="11.2" cy="4.3" r=".45"/>
+      <circle cx="2.2" cy="5.9" r=".45"/><circle cx="4.2" cy="5.9" r=".45"/><circle cx="6.2" cy="5.9" r=".45"/><circle cx="8.2" cy="5.9" r=".45"/><circle cx="10.2" cy="5.9" r=".45"/>
+      <circle cx="1.2" cy="7.5" r=".45"/><circle cx="3.2" cy="7.5" r=".45"/><circle cx="5.2" cy="7.5" r=".45"/><circle cx="7.2" cy="7.5" r=".45"/><circle cx="9.2" cy="7.5" r=".45"/><circle cx="11.2" cy="7.5" r=".45"/>
+      <circle cx="2.2" cy="9.1" r=".45"/><circle cx="4.2" cy="9.1" r=".45"/><circle cx="6.2" cy="9.1" r=".45"/><circle cx="8.2" cy="9.1" r=".45"/><circle cx="10.2" cy="9.1" r=".45"/>
+    </g>
+  </g>
+</svg>

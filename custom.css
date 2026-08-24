@@ -1,0 +1,214 @@
+/* KIDz Docs — production styling on top of Mintlify's native layout. */
+:root {
+  --kidz-blue: #168bff;
+  --kidz-cyan: #36c7ff;
+  --kidz-violet: #526dff;
+  --kidz-bg: #080c14;
+  --kidz-panel: #0c1320;
+  --kidz-line: rgba(149, 184, 232, 0.14);
+  --kidz-text: #f4f8ff;
+  --kidz-muted: #9cafc8;
+}
+
+html[lang="th"] body,
+html[lang="th"] .prose,
+html[lang="th"] aside,
+html[lang="th"] header {
+  font-family: Inter, "Noto Sans Thai", "Leelawadee UI", Tahoma, "Segoe UI", sans-serif !important;
+}
+
+header { backdrop-filter: blur(18px); }
+aside a { border-radius: 0.7rem !important; }
+.prose h1, .prose h2, .prose h3, h1, h2, h3 { letter-spacing: -0.018em !important; }
+
+.kidz-home-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+  min-height: 25rem;
+  margin: 0 0 1.35rem;
+  overflow: hidden;
+  border: 1px solid rgba(47,143,255,.28);
+  border-radius: 1.05rem;
+  background: radial-gradient(circle at 82% 28%, rgba(31,135,255,.22), transparent 34%), linear-gradient(115deg,#09111e 0%,#08101c 48%,#071321 100%);
+  box-shadow: 0 20px 70px rgba(0,0,0,.2);
+}
+.kidz-home-hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35;
+  background-image: linear-gradient(rgba(48,111,190,.08) 1px,transparent 1px), linear-gradient(90deg,rgba(48,111,190,.08) 1px,transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to right,transparent 8%,#000 65%,#000 100%);
+}
+.kidz-home-hero__copy { position: relative; z-index: 2; display:flex; flex-direction:column; justify-content:center; padding:2.25rem 1.25rem 2.25rem 2.35rem; }
+.kidz-home-hero__eyebrow { display:inline-flex; align-self:flex-start; align-items:center; gap:.42rem; margin-bottom:1rem; padding:.38rem .7rem; color:#91d7ff; border:1px solid rgba(54,199,255,.26); border-radius:999px; background:rgba(7,62,110,.24); font-size:.76rem; font-weight:650; }
+.kidz-home-hero__eyebrow::before { content:""; width:.42rem; height:.42rem; border-radius:999px; background:var(--kidz-cyan); box-shadow:0 0 14px rgba(54,199,255,.7); }
+.kidz-home-hero__title { margin:0!important; color:var(--kidz-text)!important; font-size:clamp(2.7rem,5vw,4.7rem)!important; line-height:.98!important; font-weight:720!important; letter-spacing:-.055em!important; }
+.kidz-home-hero__title span { background:linear-gradient(90deg,#37c7ff,#168bff 62%,#6676ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.kidz-home-hero__lead { max-width:35rem; margin:1rem 0 0!important; color:#f2f7ff; font-size:1rem; font-weight:600; }
+.kidz-home-hero__sub { max-width:37rem; margin:.55rem 0 0!important; color:#9eb2cd; line-height:1.7; }
+.kidz-home-hero__actions { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.2rem; }
+.kidz-home-action { display:inline-flex; align-items:center; justify-content:center; min-height:2.65rem; padding:.72rem 1rem; border-radius:.78rem; text-decoration:none!important; font-weight:650; font-size:.86rem; }
+.kidz-home-action--primary { color:#fff!important; background:linear-gradient(90deg,#168bff,#25b9ff); box-shadow:0 10px 28px rgba(22,139,255,.25); }
+.kidz-home-action--secondary { color:#deebfb!important; border:1px solid rgba(127,184,255,.3); background:rgba(8,17,30,.7); }
+.kidz-home-hero__art { position:relative; z-index:1; display:grid; place-items:center; min-height:100%; padding:1.5rem 2rem 1.5rem 0; }
+.kidz-home-hero__art::before { content:""; position:absolute; width:18rem; height:18rem; border-radius:50%; background:radial-gradient(circle,rgba(0,156,255,.32),rgba(0,83,255,.08) 50%,transparent 70%); }
+.kidz-home-hero__symbol { position:relative; z-index:3; width:min(100%,25rem); height:auto; object-fit:contain; filter:drop-shadow(0 28px 56px rgba(0,93,255,.34)); }
+
+.kidz-feature-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.75rem; margin:0 0 1.55rem; }
+.kidz-feature { display:grid; grid-template-columns:2.6rem minmax(0,1fr); gap:.72rem; align-items:center; min-height:4.5rem; padding:.75rem; border-top:1px solid rgba(123,173,232,.14); border-bottom:1px solid rgba(123,173,232,.1); }
+.kidz-feature__icon { display:grid; place-items:center; width:2.45rem; height:2.45rem; border:1px solid rgba(31,155,255,.28); border-radius:999px; background:rgba(13,84,145,.14); }
+.kidz-feature__icon img { display:block; width:1.25rem; height:1.25rem; }
+.kidz-feature strong { display:block; color:#eef6ff; font-size:.82rem; }
+.kidz-feature span { display:block; margin-top:.15rem; color:#8398b3; font-size:.74rem; }
+
+.kidz-project-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.9rem; margin:.75rem 0 1.45rem; }
+.kidz-project-card { overflow:hidden; border:1px solid rgba(87,154,244,.22); border-radius:.95rem; background:linear-gradient(180deg,rgba(13,25,43,.95),rgba(8,15,27,.98)); }
+.kidz-project-card__visual { height:10rem; overflow:hidden; border-bottom:1px solid rgba(87,154,244,.15); background:#08111f; }
+.kidz-project-card__visual img { width:100%; height:100%; object-fit:cover; opacity:.88; }
+.kidz-project-card__body { padding:1rem; }
+.kidz-project-card__body h3 { margin:0!important; color:#f3f8ff!important; font-size:1rem!important; }
+.kidz-project-card__body p { margin:.42rem 0 .8rem!important; color:#92a7c1; font-size:.84rem; line-height:1.55; }
+.kidz-project-card__link { display:inline-flex; padding:.5rem .72rem; border-radius:.6rem; color:#fff!important; background:rgba(22,139,255,.9); font-size:.78rem; font-weight:650; text-decoration:none!important; }
+
+.kidz-docs-inline-preview { display:block; width:100%; margin:1rem 0 1.25rem; border:1px solid rgba(255,255,255,.07); border-radius:.9rem; background:#070b12; }
+
+.kidz-brand-panel { display:grid; grid-template-columns:7.5rem minmax(0,1fr); gap:1.1rem; align-items:center; margin:1.1rem 0; padding:1rem; border:1px solid var(--kidz-line); border-radius:.95rem; background:linear-gradient(105deg,rgba(16,29,49,.88),rgba(8,14,24,.95)); }
+.kidz-brand-panel img { width:7rem; height:7rem; object-fit:contain; }
+.kidz-brand-panel p { margin:.35rem 0 0!important; color:#98acc6; }
+
+a.kidzui-project-banner, a.kidzui-gen2-banner { display:flex; align-items:center; gap:.85rem; margin:0 0 1rem; padding:.72rem .8rem; border:1px solid rgba(111,169,238,.17); border-radius:.78rem; text-decoration:none!important; background:linear-gradient(100deg,rgba(18,27,43,.94),rgba(10,16,27,.94)); }
+.kidzui-project-banner-mark,.kidzui-gen2-banner-mark { flex:none; display:grid; place-items:center; width:2rem; height:2rem; }
+.kidzui-project-banner-mark img,.kidzui-gen2-banner-mark img { width:100%; height:100%; object-fit:contain; }
+.kidzui-project-banner-copy,.kidzui-gen2-banner-copy { display:flex; flex:1; flex-direction:column; min-width:0; }
+.kidzui-project-banner-title,.kidzui-gen2-banner-title { color:#eef5ff; font-size:.84rem; font-weight:650; }
+.kidzui-project-banner-sub,.kidzui-gen2-banner-sub { margin-top:.1rem; color:#899db8; font-size:.76rem; }
+.kidzui-project-banner-badge,.kidzui-gen2-banner-badge { margin-left:.45rem; padding:.1rem .34rem; border-radius:.32rem; color:#8ed8ff; background:rgba(22,139,255,.15); font-size:.66rem; }
+.kidzui-project-banner-cta,.kidzui-gen2-banner-cta { flex:none; padding:.5rem .66rem; border:1px solid rgba(115,177,251,.2); border-radius:.58rem; color:#e7f2ff!important; font-size:.76rem; }
+
+@media (max-width:1050px) {
+  .kidz-home-hero { grid-template-columns:1fr; }
+  .kidz-home-hero__copy { padding:1.7rem; }
+  .kidz-home-hero__art { min-height:18rem; padding:0 1.5rem 1.8rem; }
+  .kidz-home-hero__symbol { max-height:18rem; }
+  .kidz-feature-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .kidz-project-grid { grid-template-columns:1fr; }
+}
+@media (max-width:720px) {
+  .kidz-home-hero { min-height:0; border-radius:.9rem; }
+  .kidz-home-hero__copy { padding:1.35rem; }
+  .kidz-home-hero__art { min-height:14rem; }
+  .kidz-home-hero__title { font-size:clamp(2.4rem,12vw,3.5rem)!important; }
+  .kidz-feature-row { grid-template-columns:1fr; }
+  .kidz-brand-panel { grid-template-columns:4.5rem minmax(0,1fr); }
+  .kidz-brand-panel img { width:4.25rem; height:4.25rem; }
+  a.kidzui-project-banner,a.kidzui-gen2-banner { align-items:flex-start; flex-wrap:wrap; }
+  .kidzui-project-banner-cta,.kidzui-gen2-banner-cta { margin-left:2.85rem; }
+}
+
+
+/* ── KIDz Docs language + alignment polish ───────────────── */
+/* The native Mintlify product selector is reused as the EN/TH selector and
+   moved into topbar-right-container by kidz-language.js. */
+nav-dropdown-products-selector-trigger {
+  flex: 0 0 auto;
+  margin: 0 .35rem 0 0 !important;
+  border: 1px solid rgba(133, 174, 224, .16) !important;
+  border-radius: .72rem !important;
+  background: rgba(7, 13, 23, .68) !important;
+  min-height: 2.2rem;
+}
+nav-dropdown-products-selector-trigger img,
+nav-dropdown-products-selector-item-icon img {
+  display: block !important;
+  width: 1rem !important;
+  height: 1rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 999px !important;
+}
+
+/* Keep the KIDz app mark centered in Mintlify's own logo box. */
+nav-logo img {
+  display: block !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+/* Fix the four feature glyphs: global prose image rules must not move them. */
+.kidz-feature__icon {
+  position: relative !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.kidz-feature__icon img {
+  position: static !important;
+  display: block !important;
+  width: 1.22rem !important;
+  height: 1.22rem !important;
+  min-width: 1.22rem !important;
+  min-height: 1.22rem !important;
+  max-width: 1.22rem !important;
+  max-height: 1.22rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  inset: auto !important;
+  transform: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+/* Thai typography and tiny mixed-language UI spacing. */
+html[lang="th"] #content,
+html[lang="th"] #sidebar-content,
+html[lang="th"] toc,
+html[lang="th"] #footer {
+  font-family: Inter, "Noto Sans Thai", "Leelawadee UI", Tahoma, "Segoe UI", sans-serif !important;
+}
+html[lang="th"] #page-title { line-height: 1.28 !important; }
+
+@media (max-width: 860px) {
+  /* On mobile Mintlify keeps its native selector inside the mobile menu. */
+  topbar-right-container > nav-dropdown-products-selector-trigger { display: none !important; }
+}
+
+
+/* Thai hero typography hotfix: give Thai marks and stacked vowels enough vertical room. */
+html[lang="th"] .kidz-home-hero__title--th {
+  line-height: 1.08 !important;
+  letter-spacing: -0.025em !important;
+  overflow: visible !important;
+  padding-top: 0.08em;
+  padding-bottom: 0.08em;
+}
+
+html[lang="th"] .kidz-home-hero__thai-intro {
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 0.16em;
+  font-size: 0.56em;
+  line-height: 1.28 !important;
+  letter-spacing: -0.012em !important;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+html[lang="th"] .kidz-home-hero__title--th > span:last-child {
+  display: inline-block;
+  line-height: 1.02 !important;
+}
+
+@media (max-width: 720px) {
+  html[lang="th"] .kidz-home-hero__thai-intro {
+    font-size: 0.62em;
+    white-space: normal;
+  }
+}

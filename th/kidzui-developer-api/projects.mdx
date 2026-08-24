@@ -1,0 +1,57 @@
+---
+title: โปรเจกต์
+description: แสดง Project ทั้งหมดและอ่านรายละเอียด เช่นสถานะ Verification และ Version ปัจจุบัน
+---
+
+<Warning>`api.kidzui.example` เป็น placeholder จนกว่าจะมี Developer Platform backend จริง</Warning>
+
+## แสดงโปรเจกต์
+
+```text
+GET /v1/projects
+```
+
+คืน Project ที่ไม่ได้ Archive ของบัญชี
+
+```bash
+curl https://api.kidzui.example/v1/projects \
+  -H "Authorization: Bearer kdt_..."
+```
+
+```json
+{
+  "projects": [
+    {
+      "id": "a1b2c3d4-5678-9abc-def0-123456789abc",
+      "name": "My Script Hub",
+      "script_id": "sid_abc123xyz456",
+      "verified": 1,
+      "description": "Auto-farm hub for multiple games",
+      "status": "active",
+      "settings_json": "{\"key_system_enabled\":true,\"gate_provider\":\"lootlabs\"}",
+      "created_at": 1712345678,
+      "updated_at": 1712345678
+    }
+  ]
+}
+```
+
+## ดูโปรเจกต์รายการเดียว
+
+```text
+GET /v1/projects/:id
+```
+
+คืนรายละเอียด Project รวม verification status และ current version
+
+### ฟิลด์
+
+| Field | Type | คำอธิบาย |
+|-------|------|-------------|
+| `id` | string | UUID |
+| `name` | string | ชื่อ Project ที่แสดง |
+| `script_id` | string | Public identifier ที่ใช้ prefix `sid_` |
+| `verified` | number | `1` เมื่อ verified, `0` เมื่อยัง pending |
+| `status` | string | `active`, `paused` หรือ `archived` |
+| `settings_json` | string | JSON string ของ Project settings |
+| `current_version_id` | string \| null | UUID ของ Script version ที่ active |

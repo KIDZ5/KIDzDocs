@@ -1,0 +1,63 @@
+---
+title: Developer Platform API
+description: Programmatic access to your KIDz Developer Platform projects, analytics, keys, and versions.
+---
+
+> **KIDz endpoint placeholder:** `kidzui.example` / `api.kidzui.example` are placeholders. Replace them with your real KIDz/KIDzUI domain before publishing.
+
+<Note>
+  `api.kidzui.example` is a documentation placeholder. Replace it with your real KIDz API endpoint before publishing these Developer Platform examples.
+</Note>
+
+<Info>
+The Developer Platform API requires a **Max plan**. The original specification marks this as Max-plan functionality; connect your real dashboard before enabling it..
+</Info>
+
+## Base URL
+
+```
+https://api.kidzui.example/v1
+```
+
+All endpoints return JSON. Errors follow a standard format:
+
+```json
+{ "error": "Description of what went wrong" }
+```
+
+## Quick start
+
+List your projects:
+
+```bash
+curl https://api.kidzui.example/v1/projects \
+  -H "Authorization: Bearer kdt_your_token_here"
+```
+
+```json
+{
+  "projects": [
+    {
+      "id": "a1b2c3d4-...",
+      "name": "My Script",
+      "script_id": "sid_abc123xyz456",
+      "verified": 1,
+      "status": "active"
+    }
+  ]
+}
+```
+
+## What you can do
+
+| Resource | Operations |
+|----------|-----------|
+| **Projects** | List all, get details |
+| **Analytics** | Query execution data, users, executors, trends |
+| **Keys** | List issued keys, revoke by ID, bulk revoke by watermark |
+| **Versions** | List script versions, rollback to a previous version |
+| **Webhooks** | List configured webhook endpoints |
+
+## Rate limits
+
+100 requests per minute per API token. See [Rate Limits](/kidzui-developer-api/rate-limits) for details.

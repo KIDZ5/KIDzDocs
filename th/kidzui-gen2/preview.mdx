@@ -1,0 +1,40 @@
+---
+title: พรีวิว
+description: Build source ปัจจุบันของ KIDzUI บนเครื่องก่อนที่จะถูกเผยแพร่เป็น release
+icon: flask-conical
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzProjectBanner />
+
+Repository `KIDZ5/KIDzUIx2` ใช้ `main` เป็น branch หลักสำหรับ source ปัจจุบัน หากต้องการทดสอบโค้ดที่ยังไม่ถูกเผยแพร่เป็น release ให้ build จาก `main` โดยตรง
+
+```bash
+git clone --branch main https://github.com/KIDZ5/KIDzUIx2.git
+cd KIDzUIx2
+make install
+make bundle
+```
+
+Preview bundle ที่ได้จะอยู่ที่ `build/bundled.luau` สามารถนำไฟล์นี้ไป host หรือโหลดแบบเดียวกับ development build ของคุณ
+
+สิ่งที่อยู่ใน stable จะทำงานเหมือนเดิมใน preview แต่ preview อาจมี element หรือ option ที่ stable ยังไม่มี โดยหน้าคู่มือของฟีเจอร์ดังกล่าวจะระบุสถานะ Preview ไว้
+
+## ไม่ควรใช้เป็น build สำหรับแจก
+
+Source build จาก `main` ไม่ใช่ release ที่รับรองแล้ว และอาจเปลี่ยนก่อน stable รุ่นถัดไป สคริปต์ที่ส่งให้ผู้ใช้ควรโหลด stable release:
+
+```lua
+local KIDzUI = loadstring(game:HttpGet("https://github.com/KIDZ5/KIDzUIx2/releases/latest/download/bundled.luau"))()
+```
+
+## ตรวจว่าใช้ build ไหนอยู่
+
+ด้านบนของ bundle มี comment ระบุ version และ commit ที่ใช้ build
+
+```lua
+-- KIDzUI Gen2 v1.2.0-preview (a1b2c3d, 2026-08-20)
+```
+
+หากรายงานปัญหาที่เกิดใน preview ให้แนบบรรทัดนี้ไปด้วย เพื่อให้ตรวจ source ตรงรุ่นได้

@@ -1,0 +1,76 @@
+---
+title: KIDzUI Gen2
+description: KIDzUI รุ่นใหม่ที่สร้างใหม่ทั้งหมดสำหรับ Roblox เร็วขึ้น เสถียรขึ้น และออกแบบให้ใช้งานระยะยาว
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzProjectBanner />
+
+<img src="/kidzui-images/kidzui-gen2/window.png" alt="ตัวอย่างหน้าตา KIDzUI Gen2" className="kidz-docs-inline-preview" />
+
+KIDzUI Gen2 คือการสร้าง KIDzUI Interface Suite ใหม่ตั้งแต่พื้นฐาน อินเทอร์เฟซทั้งหมดถูกสร้างด้วยโค้ด จึงไม่มี model ที่ต้องโหลดและไม่มี object ต้นแบบให้ตามรอย สถานะสามารถบันทึกลงดิสก์ระหว่าง session ได้ ทั้งหน้าตาสามารถเปลี่ยน theme และแปลภาษาได้ใน runtime และองค์ประกอบทุกตัวออกแบบให้ใช้งานบนมือถือและเดสก์ท็อปได้ในรูปแบบเดียวกัน
+
+แนวคิดหลักมีเพียง: สร้าง window → เพิ่ม tab → ใส่ element
+
+```lua
+local KIDzUI = loadstring(game:HttpGet("https://github.com/KIDZ5/KIDzUIx2/releases/latest/download/bundled.luau"))()
+
+local window = KIDzUI:CreateWindow({
+    name = "Example",
+    subtitle = "KIDzUI Gen2",
+})
+
+local tab = window:CreateTab({ name = "Home", icon = 93364949241311 })
+
+tab:CreateToggle({
+    name = "Auto Sprint",
+    callback = function(value) print(value) end,
+})
+```
+
+Stable คือ release ที่เผยแพร่แล้ว ส่วนหน้า [Preview](/th/kidzui-gen2/preview) อธิบายวิธี build source ปัจจุบันจาก `main` บนเครื่องก่อนที่โค้ดนั้นจะถูกเผยแพร่เป็น release
+
+## จุดเด่น
+
+<CardGroup cols={2}>
+  <Card title="ลดพื้นผิวที่ตรวจจับได้ตั้งแต่การออกแบบ" icon="shield-check">
+    สร้างด้วยโค้ดทั้งหมดโดยไม่โหลด model ของ KIDzUI และ [Secure mode](/th/kidzui-gen2/secure-mode) ช่วยลดสิ่งที่ anti-cheat สามารถใช้เป็น fingerprint
+  </Card>
+  <Card title="บันทึกสถานะได้เอง" icon="save">
+    ส่ง `configuration` table เข้าไป แล้วค่าของ element จะถูกบันทึกและโหลดกลับด้วยชนิดข้อมูลเดิม ดู [การบันทึก](/th/kidzui-gen2/saving)
+  </Card>
+  <Card title="เปลี่ยน theme ได้ใน runtime" icon="palette">
+    มี theme ในตัวหกแบบ หรือสร้างของคุณเองก็ได้ เปลี่ยนแบบสดและสีของ UI จะปรับตาม ดู [Theme](/th/kidzui-gen2/themes)
+  </Card>
+  <Card title="รองรับหลายภาษา" icon="languages">
+    แปล label ทั้งหมดใน runtime จาก table หรือ resolver ของคุณเอง ดู [Localization](/th/kidzui-gen2/localization)
+  </Card>
+</CardGroup>
+
+## เริ่มจากตรงนี้
+
+<CardGroup cols={2}>
+  <Card title="เริ่มต้นใช้งาน" icon="arrow-right" href="/th/kidzui-gen2/getting-started">
+    โหลดไลบรารีและสร้าง window แรกของคุณ
+  </Card>
+  <Card title="หน้าต่าง" icon="app-window" href="/th/kidzui-gen2/windows">
+    property และ method ทั้งหมดของ window
+  </Card>
+  <Card title="องค์ประกอบ" icon="square-mouse-pointer" href="/th/kidzui-gen2/elements/overview">
+    Button, toggle, slider และ control อื่น ๆ
+  </Card>
+  <Card title="ธีม" icon="palette" href="/th/kidzui-gen2/themes">
+    ปรับภาพลักษณ์ทั้งหมดให้เข้ากับสคริปต์ของคุณ
+  </Card>
+</CardGroup>
+
+## ข้อตกลงการใช้งาน API
+
+ทุก property เป็น optional เว้นแต่หน้าคู่มือจะระบุว่า required ชื่อ property ใช้ camelCase และรองรับ PascalCase ด้วย ดังนั้น `name` และ `Name` ใช้งานได้เหมือนกัน
+
+**Icons.** จุดที่รับ `icon` สามารถส่ง asset id เป็นตัวเลข หรือ string แบบ `rbxassetid://`, `rbxthumb://`, หรือ `rbxasset://` ได้ ใช้ `nil`, `0`, หรือ `""` หากไม่ต้องการ icon
+
+**Flags.** Element ที่มีค่าจะบันทึกตัวเองด้วย key ที่สร้างจากชื่อ element หากต้องการ key ที่คงที่ของคุณเอง ให้กำหนด `flag` โดยตรง ดู [การบันทึก](/th/kidzui-gen2/saving)
+
+**การจัดลำดับใหม่.** handle ของ element ทุกตัวสามารถย้ายตำแหน่งภายใน tab ได้ด้วย `MoveTo(index)`, `MoveToTop()`, `MoveToBottom()`, `MoveUp()`, และ `MoveDown()`

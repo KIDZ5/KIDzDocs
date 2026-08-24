@@ -1,0 +1,56 @@
+---
+title: Reading the tier
+description: How your script reads which tier a buyer paid for.
+---
+
+When a buyer's key validates, KIDz injects a `KIDz` global before your code runs. Read it to branch on what they own.
+
+## The KIDZ global
+
+```lua
+getgenv().KIDZ = {
+    Tier = {
+        id = "gold",
+        name = "Gold Tier"
+    },
+    Source = "whitelist",
+    ExpiresAt = nil
+}
+```
+
+| Field | Description |
+|-------|-------------|
+| `Tier.id` | The permanent slug from the product. Branch on this. |
+| `Tier.name` | Display name. Safe for UI. |
+| `Source` | `"whitelist"` for paid keys, `"checkpoint"` for free ad-gated keys. |
+| `ExpiresAt` | Unix seconds for subscriptions, `nil` for permanent keys. |
+
+## Branching
+
+```lua
+local tier = getgenv().KIDZ and getgenv().KIDZ.Tier
+local tierId = tier and tier.id or "free"
+
+if tierId == "gold" then
+    enableGoldFeatures()
+elseif tierId == "silver" then
+    enableSilverFeatures()
+else
+    enableBasicFeatures()
+end
+```
+
+Always default to `"free"` when the global is missing — the script might be running outside a key gate.
+
+## Trust the global once
+
+The buyer's executor controls the runtime. They can overwrite `getgenv().KIDZ` after your script loads. Read it once at the top of your script and cache it.
+
+```lua
+-- Top of file, before any other code
+local KIDZ_TIER = (getgenv().KIDZ and getgenv().KIDZ.Tier and getgenv().KIDZ.Tier.id) or "free"
+
+-- Use KIDZ_TIER everywhere; never re-read getgenv().KIDZ
+```
+
+The tier id and watermark are also baked into the source itself, so leaked scripts trace back regardless of runtime tampering.

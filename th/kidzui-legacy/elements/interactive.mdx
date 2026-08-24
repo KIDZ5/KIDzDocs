@@ -1,0 +1,145 @@
+---
+title: องค์ประกอบแบบโต้ตอบ
+description: วิธีสร้าง Button, Toggle, Color Picker, Slider, Input และ Dropdown
+---
+
+import KIDzUIGen2Banner from '/kidzui-snippets/th-gen2-banner.mdx'
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzUIGen2Banner />
+<KIDzProjectBanner />
+
+## ปุ่ม
+
+```lua
+local Button = Tab:CreateButton({
+   Name = "Button Example",
+   Callback = function()
+   -- The function that takes place when the button is pressed
+   end,
+})
+```
+
+อัปเดตข้อความของปุ่มด้วย
+
+```lua
+Button:Set("Button Example")
+```
+
+## สวิตช์
+
+```lua
+local Toggle = Tab:CreateToggle({
+   Name = "Toggle Example",
+   CurrentValue = false,
+   Flag = "Toggle1",
+   Callback = function(Value)
+   -- The function that takes place when the toggle is pressed
+   end,
+})
+```
+
+`CurrentValue` คือค่าเริ่มต้นของ Toggle และ `Flag` คือ identifier ที่ใช้กับไฟล์ configuration หากเปิดระบบบันทึกควรใช้ Flag ไม่ซ้ำกัน
+
+```lua
+Toggle:Set(false)
+```
+
+## ตัวเลือกสี
+
+```lua
+local ColorPicker = Tab:CreateColorPicker({
+    Name = "Color Picker",
+    Color = Color3.fromRGB(255,255,255),
+    Flag = "ColorPicker1",
+    Callback = function(Value)
+        -- Value is the selected Color3
+    end
+})
+```
+
+```lua
+ColorPicker:Set(Color3.fromRGB(255,255,255))
+```
+
+## สไลเดอร์
+
+```lua
+local Slider = Tab:CreateSlider({
+   Name = "Slider Example",
+   Range = {0, 100},
+   Increment = 10,
+   Suffix = "Bananas",
+   CurrentValue = 10,
+   Flag = "Slider1",
+   Callback = function(Value)
+   -- Value is the current number
+   end,
+})
+```
+
+```lua
+Slider:Set(10)
+```
+
+## ช่องกรอกข้อความ
+
+```lua
+local Input = Tab:CreateInput({
+   Name = "Input Example",
+   CurrentValue = "",
+   PlaceholderText = "Input Placeholder",
+   RemoveTextAfterFocusLost = false,
+   Flag = "Input1",
+   Callback = function(Text)
+   -- Text is the current string
+   end,
+})
+```
+
+```lua
+Input:Set("New Text")
+```
+
+## เมนูแบบเลื่อนลง
+
+```lua
+local Dropdown = Tab:CreateDropdown({
+   Name = "Dropdown Example",
+   Options = {"Option 1", "Option 2"},
+   CurrentOption = {"Option 1"},
+   MultipleOptions = false,
+   Flag = "Dropdown1",
+   Callback = function(Options)
+   -- Options is a table of selected strings
+   end,
+})
+```
+
+อัปเดตรายการตัวเลือกทั้งหมดด้วย
+
+```lua
+Dropdown:Refresh({"New Option 1","New Option 2"})
+```
+
+ตั้งรายการที่ถูกเลือกด้วย
+
+```lua
+Dropdown:Set({"Option 2"})
+```
+
+เมื่อ `MultipleOptions` เป็น `true` table สามารถมีหลาย string ได้
+
+<Note>
+  การเรียก `Dropdown:Set()` จะเรียก callback ของ Dropdown ด้วย
+</Note>
+
+## อ่านค่าของ Element
+
+อ่านค่าปัจจุบันจาก `ElementName.CurrentValue` สำหรับ Keybind ใช้ `KeybindName.CurrentKeybind` และ Dropdown ใช้ `DropdownName.CurrentOption`
+
+เข้าถึงค่าผ่านตาราง Flag ได้เช่นกัน
+
+```lua
+KIDzUI.Flags
+```

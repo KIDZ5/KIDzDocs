@@ -1,0 +1,43 @@
+---
+title: ดรอปดาวน์
+description: เลือกหนึ่งตัวเลือกหรือหลายตัวเลือก และกรองรายการตามข้อความที่พิมพ์
+icon: chevron-down
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+<KIDzProjectBanner />
+
+Dropdown ใช้เลือกหนึ่งตัวเลือกจากรายการ หรือหลายตัวเลือกเมื่อเปิด `multiSelect` ขณะผู้เล่นพิมพ์ รายการจะถูกกรองให้ตรงกับคำค้น
+
+```lua
+tab:CreateDropdown({
+    name = "Modules",
+    multiSelect = true,
+    options = { "Aimbot", "ESP", "Fly", "Noclip" },
+    value = { "ESP" },
+    callback = function(selected)
+        print(selected)  -- { "ESP" }
+    end,
+})
+```
+
+## คุณสมบัติ
+<ResponseField name="name" type="string">ป้ายชื่อ</ResponseField>
+<ResponseField name="description" type="string">ข้อความช่วยอธิบายใต้ label เป็น optional</ResponseField>
+<ResponseField name="icon" type="string | number">Icon ข้าง label เป็น optional</ResponseField>
+<ResponseField name="options" type="{ string }" default="{}">รายการตัวเลือก</ResponseField>
+<ResponseField name="value" type="string | { string }">ค่าที่เลือกเริ่มต้น เป็น string ในโหมด single และ table ใน multi</ResponseField>
+<ResponseField name="multiSelect" type="boolean" default="false">อนุญาตให้เลือกมากกว่าหนึ่งตัวเลือกพร้อมกัน</ResponseField>
+<ResponseField name="placeholder" type="string" default="None">ข้อความที่แสดงเมื่อยังไม่ได้เลือกอะไร</ResponseField>
+<ResponseField name="flag" type="string" default="derived from name">Key สำหรับบันทึกค่า</ResponseField>
+<ResponseField name="forgetState" type="boolean" default="false">ไม่บันทึกค่า</ResponseField>
+<ResponseField name="callback" type="function">
+  ทำงานพร้อมค่าที่เลือก ใน single mode callback ได้ string ส่วน multi ได้ `{ string }` โดย table ที่ส่งเข้า callback เป็นสำเนา การเก็บหรือแก้ table นั้นจึงไม่เปลี่ยน dropdown
+</ResponseField>
+
+## ตัวอ้างอิง
+<ResponseField name=".value" type="{ string }">ค่าที่เลือกปัจจุบัน เป็น table เสมอ แม้ใช้ single mode โดยค่าที่เลือกอยู่ใน entry แรก มีเฉพาะ callback ที่ unwrap เป็น string ใน single mode</ResponseField>
+<ResponseField name="Set(value, skipCallback?)">ตั้งค่าที่เลือก</ResponseField>
+<ResponseField name="Refresh(options)">แทนที่รายการ option ทั้งหมด หากค่าที่เลือกเดิมไม่มีในรายการใหม่จะถูกเอาออก และ callback จะทำงานหาก selection เปลี่ยน</ResponseField>
+<ResponseField name="Add(option)">เพิ่ม option หนึ่งรายการ หากกำลังเปิด search รายการใหม่จะยังถูกกรองตามคำค้น</ResponseField>
+<ResponseField name="Remove(option)">ลบ option หนึ่งรายการ หากลบตัวที่ถูกเลือกอยู่ ระบบจะเอาออกจาก selection และเรียก callback</ResponseField>

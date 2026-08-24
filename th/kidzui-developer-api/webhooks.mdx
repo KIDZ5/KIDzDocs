@@ -1,0 +1,62 @@
+---
+title: เว็บฮุก
+description: ดู Webhook endpoint ที่ตั้งค่าไว้ Event ที่รองรับ และรูปแบบ Discord embed payload
+---
+
+<Warning>`api.kidzui.example` เป็น placeholder จนกว่าจะมี Developer Platform backend จริง</Warning>
+
+## แสดงเว็บฮุก
+
+```text
+GET /v1/projects/:id/webhooks
+```
+
+คืน Webhook configuration ของ Project โดย endpoint นี้เป็นแบบ read-only ตามสเปก และการจัดการ configuration ทำผ่าน Dashboard
+
+```json
+{
+  "webhooks": [
+    {
+      "id": "wh1a2b3c-...",
+      "url": "https://discord.com/api/webhooks/1234567890/abcdef...",
+      "events": "[\"version_deployed\",\"execution_drop\"]",
+      "enabled": 1,
+      "created_at": 1712345678,
+      "updated_at": 1712345678
+    }
+  ]
+}
+```
+
+## ประเภทเหตุการณ์
+
+| Event | ทำงานเมื่อ |
+|-------|-----------|
+| `execution_drop` | Daily execution ลดลงเกิน threshold ที่ระบบกำหนด |
+| `new_executor` | พบชื่อ executor ใหม่ที่ไม่เคยเห็นในช่วงก่อนหน้า |
+| `key_abuse` | ตรวจพบรูปแบบการ validate key ที่ผิดปกติ |
+| `version_deployed` | มีการอัปโหลด Script version ใหม่ |
+| `clone_detected` | พบ Script hash หลายชุดที่อ้าง Script ID เดียวกัน |
+
+## ข้อมูลที่เว็บฮุกส่งมา
+
+ตามสเปก Webhook สามารถส่งเป็น Discord embed เช่น
+
+```json
+{
+  "embeds": [
+    {
+      "title": "Version Deployed",
+      "color": 2278116,
+      "description": "**My Script Hub** (sid_abc123xyz456)",
+      "fields": [
+        { "name": "Version", "value": "v3", "inline": true },
+        { "name": "Size", "value": "24.0KB", "inline": true },
+        { "name": "Notes", "value": "Fix auto-farm timing", "inline": true }
+      ],
+      "timestamp": "2026-04-05T14:30:00.000Z",
+      "footer": { "text": "KIDz Developer" }
+    }
+  ]
+}
+```

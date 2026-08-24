@@ -1,0 +1,38 @@
+---
+title: สวิตช์
+description: สลับค่า boolean ระหว่างเปิดและปิด
+icon: toggle-left
+---
+
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+<KIDzProjectBanner />
+
+Toggle ใช้สลับค่า boolean และ `CreateSwitch` เป็น alias ของ element ชนิดเดียวกัน
+
+<Frame><img src="/kidzui-images/kidzui-gen2/window.png" alt="Toggle ของ KIDzUI" /></Frame>
+
+```lua
+local sprint = tab:CreateToggle({
+    name = "Auto Sprint",
+    flag = "AutoSprint",
+    value = true,
+    callback = function(value)
+        print("Auto Sprint:", value)
+    end,
+})
+
+sprint:Set(false)
+```
+
+## คุณสมบัติ
+<ResponseField name="name" type="string">ป้ายชื่อ</ResponseField>
+<ResponseField name="description" type="string">ข้อความอธิบายใต้ label เป็น optional</ResponseField>
+<ResponseField name="icon" type="string | number">Icon ข้าง label เป็น optional</ResponseField>
+<ResponseField name="value" type="boolean" default="false">สถานะเริ่มต้น</ResponseField>
+<ResponseField name="flag" type="string" default="derived from name">Key ที่ใช้บันทึกค่า เป็น optional</ResponseField>
+<ResponseField name="forgetState" type="boolean" default="false">ข้ามการบันทึกค่า</ResponseField>
+<ResponseField name="callback" type="function">ทำงานพร้อมค่าล่าสุดทุกครั้งที่ toggle เปลี่ยน</ResponseField>
+
+## ตัวอ้างอิง
+<ResponseField name=".value" type="boolean">สถานะปัจจุบัน</ResponseField>
+<ResponseField name="Set(value, skipCallback?)">ตั้งค่าใหม่ ส่ง `true` เป็น argument ที่สองเพื่อข้าม callback</ResponseField>

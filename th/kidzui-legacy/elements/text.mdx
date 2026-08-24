@@ -1,0 +1,58 @@
+---
+title: องค์ประกอบข้อความ
+description: วิธีสร้าง Label, Paragraph และ Divider ใน KIDzUI Legacy
+---
+
+import KIDzUIGen2Banner from '/kidzui-snippets/th-gen2-banner.mdx'
+import KIDzProjectBanner from '/kidzui-snippets/th-project-banner.mdx'
+
+<KIDzUIGen2Banner />
+<KIDzProjectBanner />
+
+## ป้ายข้อความ
+
+```lua
+local Label = Tab:CreateLabel("Label Example", 4483362458, Color3.fromRGB(255, 255, 255), false) -- Title, Icon, Color, IgnoreTheme
+```
+
+### รองรับไอคอน Lucide
+
+ใช้ชื่อ [Lucide icon](https://lucide.dev/icons/) แทน Roblox image ID ได้
+
+```lua
+local Label = Tab:CreateLabel("Label Example", "rewind")
+```
+
+<Note>
+  Lucide บางไอคอนไม่ได้รองรับทั้งหมด ดูรายการจาก [lucide-roblox](https://github.com/latte-soft/lucide-roblox/tree/master/icons/compiled/48px) เครดิตให้ Lucide และ Latte Softworks
+</Note>
+
+### อัปเดตป้ายข้อความ
+
+```lua
+Label:Set("Label Example", 4483362458, Color3.fromRGB(255, 255, 255), false)
+```
+
+## ย่อหน้า
+
+```lua
+local Paragraph = Tab:CreateParagraph({Title = "Paragraph Example", Content = "Paragraph Example"})
+```
+
+อัปเดต Paragraph ด้วย
+
+```lua
+Paragraph:Set({Title = "Paragraph Example", Content = "Paragraph Example"})
+```
+
+## เส้นแบ่ง
+
+```lua
+local Divider = Tab:CreateDivider()
+```
+
+เปลี่ยนการมองเห็นของ Divider ด้วย
+
+```lua
+Divider:Set(false) -- Visible
+```

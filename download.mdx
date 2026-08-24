@@ -1,0 +1,25 @@
+---
+title: Download
+description: Repository links, the stable KIDzUI bundle, and the production KIDz brand assets.
+---
+Everything linked on this page points to a real file or repository. No placeholder download buttons are used.
+
+<CardGroup cols={2}>
+  <Card title="KIDzUIx2 source" icon="github" href="https://github.com/KIDZ5/KIDzUIx2">Browse the current KIDzUI source repository on GitHub.</Card>
+  <Card title="Stable bundled.luau" icon="download" href="https://github.com/KIDZ5/KIDzUIx2/releases/latest/download/bundled.luau">Direct link to the latest published bundle used by the documentation examples.</Card>
+  <Card title="KIDz Docs source" icon="book-open" href="https://github.com/KIDZ5/KIDzDocs">Open the GitHub repository used by this documentation site.</Card>
+  <Card title="Brand assets" icon="image">High-resolution PNG assets are included in this project under <code>/brand</code>.</Card>
+</CardGroup>
+
+## Stable loader
+
+```lua
+local KIDzUI = loadstring(game:HttpGet("https://github.com/KIDZ5/KIDzUIx2/releases/latest/download/bundled.luau"))()
+```
+
+## Included logo files
+
+- `brand/kidz-icon-master.png` — framed KIDz app icon.
+- `brand/kidz-symbol-master.png` — K symbol without the app frame.
+- `brand/kidz-icon-64.png` through `brand/kidz-icon-1024.png` — ready-to-use sizes.
+- `brand/favicon.ico` — multi-size favicon generated from the chosen icon.
